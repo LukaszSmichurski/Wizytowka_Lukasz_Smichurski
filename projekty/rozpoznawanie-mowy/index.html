@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rozpoznawanie mowy na Arduino — Portfolio Łukasz Śmichurski</title>
+<meta name="description" content="Autonomiczny układ rozpoznający 10 polskich słów na Arduino Nano: filtry pasmowe, analiza przejść przez zero i dopasowanie do wzorców zapisanych w PROGMEM.">
+<link rel="canonical" href="https://smichurski.pl/projekty/rozpoznawanie-mowy/">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Favicons & manifest -->
+<link rel="icon" type="image/x-icon" href="../../favicon_io/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon_io/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../favicon_io/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+
+<!-- Social meta -->
+<meta property="og:title" content="Rozpoznawanie mowy na Arduino — Łukasz Śmichurski">
+<meta property="og:description" content="Autonomiczny układ rozpoznający 10 polskich słów na Arduino Nano: filtry pasmowe, analiza przejść przez zero i dopasowanie do wzorców zapisanych w PROGMEM.">
+<meta property="og:image" content="https://smichurski.pl/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://smichurski.pl/projekty/rozpoznawanie-mowy/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+
+<body class="min-h-screen text-slate-100 relative overflow-x-hidden">
+
+  <!-- Zdjęcie w tle -->
+  <div class="fixed inset-0 -z-50" style="background-image: url('../../images/6.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;"></div>
+  <div class="fixed inset-0 -z-10 bg-slate-900/70"></div>
+  <div class="fixed inset-0 -z-10 bg-gradient-to-b from-slate-900/20 via-transparent to-slate-900/50"></div>
+
+  <!-- Nawigacja -->
+  <nav class="sticky top-0 z-50 w-full glass border-x-0 border-t-0 py-4">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+      <a href="../../portfolio.html#projekty" class="flex items-center gap-2.5 font-display font-semibold text-white hover:text-blue-300 transition-colors duration-300">
+        <i class="fa-solid fa-arrow-left text-sm text-blue-300"></i> Portfolio
+      </a>
+      <a href="https://github.com/LukaszSmichurski/Autonomiczny-System-Rozpoznawania-Mowy-Arduino-" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-300 hover:text-white transition-colors duration-300 flex items-center gap-2">
+        <i class="fa-brands fa-github text-lg"></i><span class="hidden sm:inline">Repozytorium</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="relative mx-auto max-w-4xl px-5 sm:px-8 pt-12 sm:pt-16 pb-6">
+
+    <!-- Nagłówek -->
+    <header class="mb-10">
+      <p class="font-mono text-xs sm:text-sm tracking-[0.25em] text-blue-300/80 uppercase mb-3">Systemy wbudowane · Przetwarzanie sygnałów</p>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-5">Rozpoznawanie mowy na Arduino</h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">Układ rozpoznający 10 polskich słów w pełni lokalnie na Arduino Nano — bez komputera i bez internetu. Nagranie z mikrofonu jest dzielone na segmenty, analizowane cyfrowymi filtrami pasmowymi i porównywane z wytrenowanymi wzorcami zapisanymi w pamięci flash. Wynik pojawia się na ekranie OLED.</p>
+      <div class="flex flex-wrap gap-2 mb-7">
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-blue-500/15 border-blue-400/30 text-blue-100">C++</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">Arduino Nano</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">DSP</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">PROGMEM</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">OLED</span>
+      </div>
+      <div class="flex flex-wrap gap-3">
+          <a href="https://github.com/LukaszSmichurski/Autonomiczny-System-Rozpoznawania-Mowy-Arduino-" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm transition-colors duration-300">
+            <i class="fa-brands fa-github text-base"></i> Kod na GitHubie
+          </a>
+      </div>
+    </header>
+
+    <figure class="glass rounded-2xl overflow-hidden mb-10">
+      <video controls preload="none" playsinline poster="../../images/projekty/mowa-poster.webp" class="w-full aspect-video bg-black">
+        <source src="../../videos/rozpoznawanie-mowy.mp4" type="video/mp4">
+      </video>
+      <figcaption class="px-5 py-3 text-xs text-slate-400 font-mono">Nagranie działania: układ rozpoznaje wypowiedziane słowo i wyświetla je na OLED</figcaption>
+    </figure>
+
+    <!-- Parametry -->
+    <section class="mb-14" aria-label="Kluczowe parametry">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass rounded-xl p-4 sm:p-5">
+          <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">Mikrokontroler</p>
+          <p class="font-display text-xl sm:text-2xl font-semibold text-white leading-tight">Arduino Nano</p>
+          <p class="text-slate-400 text-xs mt-1">ATmega328P · 2 KB RAM</p>
+        </div>
+        <div class="glass rounded-xl p-4 sm:p-5">
+          <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">Słownik</p>
+          <p class="font-display text-xl sm:text-2xl font-semibold text-white leading-tight">10 słów</p>
+          <p class="text-slate-400 text-xs mt-1">wzorce w pamięci flash</p>
+        </div>
+        <div class="glass rounded-xl p-4 sm:p-5">
+          <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">Analiza</p>
+          <p class="font-display text-xl sm:text-2xl font-semibold text-white leading-tight">13 segmentów</p>
+          <p class="text-slate-400 text-xs mt-1">po 50 ms każdy</p>
+        </div>
+        <div class="glass rounded-xl p-4 sm:p-5">
+          <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">Cechy</p>
+          <p class="font-display text-xl sm:text-2xl font-semibold text-white leading-tight">filtry + ZCR</p>
+          <p class="text-slate-400 text-xs mt-1">pasma i przejścia przez zero</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">01</span>
+        <i class="fa-solid fa-bullseye text-blue-300 text-lg"></i> Cel projektu
+      </h2>
+      <div class="glass rounded-2xl p-6 sm:p-8 text-slate-300 leading-relaxed space-y-4">
+        <p>Rozpoznawanie mowy zwykle kojarzy się z chmurą i sieciami neuronowymi. Celem było sprawdzenie, jak daleko da się zajść na 8-bitowym mikrokontrolerze z 2 KB pamięci RAM — tak, żeby układ działał całkowicie samodzielnie, bez komputera i internetu.</p>
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">02</span>
+        <i class="fa-solid fa-wave-square text-blue-300 text-lg"></i> Jak to działa
+      </h2>
+      <ol class="space-y-4">
+        <li class="glass rounded-xl p-5 flex gap-4">
+          <span class="shrink-0 w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 font-mono text-sm text-blue-200 flex items-center justify-center">1</span>
+          <div>
+            <p class="font-semibold text-white mb-1">Próbkowanie</p>
+            <p class="text-slate-300 text-sm leading-relaxed">Przetwornik ADC odczytuje sygnał z mikrofonu w czasie rzeczywistym. Po przekroczeniu progu głośności nagranie jest dzielone na 13 segmentów czasowych.</p>
+          </div>
+        </li>
+        <li class="glass rounded-xl p-5 flex gap-4">
+          <span class="shrink-0 w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 font-mono text-sm text-blue-200 flex items-center justify-center">2</span>
+          <div>
+            <p class="font-semibold text-white mb-1">Ekstrakcja cech</p>
+            <p class="text-slate-300 text-sm leading-relaxed">Dla każdego segmentu cyfrowe filtry pasmowe mierzą energię w kilku pasmach częstotliwości, a dodatkowo liczona jest liczba przejść sygnału przez zero. Powstaje macierz liczb — „odcisk” słowa.</p>
+          </div>
+        </li>
+        <li class="glass rounded-xl p-5 flex gap-4">
+          <span class="shrink-0 w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 font-mono text-sm text-blue-200 flex items-center justify-center">3</span>
+          <div>
+            <p class="font-semibold text-white mb-1">Dopasowanie</p>
+            <p class="text-slate-300 text-sm leading-relaxed">Odcisk jest porównywany z każdym z 10 wzorców. Odległość jest ważona odchyleniem standardowym wzorca, a algorytm sprawdza też przesunięcia w czasie, żeby wolniej lub szybciej wypowiedziane słowo nadal pasowało.</p>
+          </div>
+        </li>
+        <li class="glass rounded-xl p-5 flex gap-4">
+          <span class="shrink-0 w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 font-mono text-sm text-blue-200 flex items-center justify-center">4</span>
+          <div>
+            <p class="font-semibold text-white mb-1">Wynik</p>
+            <p class="text-slate-300 text-sm leading-relaxed">Najlepiej dopasowane słowo jest od razu wyświetlane na ekranie OLED.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">03</span>
+        <i class="fa-solid fa-database text-blue-300 text-lg"></i> Trening wzorców
+      </h2>
+      <div class="glass rounded-2xl p-6 sm:p-8">
+        <p class="text-slate-300 leading-relaxed mb-5">Każde słowo zostało wypowiedziane wielokrotnie, a surowe macierze cech wysłano przez port szeregowy do komputera. Tam dane uśredniono i wyznaczono odchylenia standardowe, a gotowe statystyki zapisano w pliku <code class="font-mono text-blue-200">Templates.h</code> w pamięci flash (<code class="font-mono text-blue-200">PROGMEM</code>), żeby nie zajmowały cennego RAM-u.</p>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-slate-400 mb-3">Słownik</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">URUCHOM</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">DOM</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">POCZĄTEK</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">DZIESIĘĆ</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">JEDEN</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">LUSTRO</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">SZAFA</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">PRAWO</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">MYSZ</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">SZNUR</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">04</span>
+        <i class="fa-solid fa-code text-blue-300 text-lg"></i> Fragment kodu
+      </h2>
+      <figure class="rounded-2xl overflow-hidden border border-white/10 bg-slate-950/85 shadow-xl">
+        <figcaption class="flex items-center justify-between px-5 py-3 border-b border-white/10 font-mono text-xs text-slate-400">
+          <span><i class="fa-regular fa-file-code mr-2 text-blue-300"></i>speechrecog2.ino</span>
+          <span class="hidden sm:inline">porównanie z wzorcem z PROGMEM</span>
+        </figcaption>
+        <pre class="overflow-x-auto text-[13px] leading-relaxed"><code class="language-cpp !bg-transparent !p-5">// Odległość nagrania od wzorca, ważona odchyleniem standardowym
+for (seg = 0; seg &lt; nSegments; seg++) {
+  importance = (seg == 0) ? 2 : 1;   // początek słowa liczy się podwójnie
+
+  for (band = 0; band &lt;= nBand; band++) {
+    aMean = pgm_read_word(&amp;Templates[TemplateUtt][seg][band].mean);
+    aSD   = pgm_read_word(&amp;Templates[TemplateUtt][seg][band].sd);
+    Dist  = constrain(Dist + importance *
+              abs((long)aUtterance[seg][band] - aMean) * 1000 / (50 + aSD),
+              -10000, +10000);
+  }
+}</code></pre>
+      </figure>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">05</span>
+        <i class="fa-solid fa-diagram-project text-blue-300 text-lg"></i> Układ i schemat
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <figure class="glass rounded-2xl overflow-hidden">
+          <a href="../../images/projekty/mowa-uklad.webp" target="_blank" rel="noopener">
+            <img src="../../images/projekty/mowa-uklad.webp" alt="Prototyp układu rozpoznawania mowy" loading="lazy" class="w-full h-64 object-cover hover:scale-[1.02] transition-transform duration-500">
+          </a>
+          <figcaption class="px-4 py-3 text-xs text-slate-400 font-mono">Prototyp: Arduino Nano, mikrofon, OLED</figcaption>
+        </figure>
+        <figure class="glass rounded-2xl overflow-hidden">
+          <a href="../../images/projekty/mowa-schemat.webp" target="_blank" rel="noopener">
+            <img src="../../images/projekty/mowa-schemat.webp" alt="Schemat ideowy układu" loading="lazy" class="w-full h-64 object-cover hover:scale-[1.02] transition-transform duration-500">
+          </a>
+          <figcaption class="px-4 py-3 text-xs text-slate-400 font-mono">Schemat ideowy</figcaption>
+        </figure>
+      </div>      <div class="mt-5 flex gap-3 rounded-xl border border-amber-300/20 bg-amber-300/5 px-5 py-4 text-sm text-slate-300 leading-relaxed">
+        <i class="fa-solid fa-book-open text-amber-300 mt-1"></i>
+        <p>Algorytm rozpoznawania bazuje na projekcie Petera Balcha <a class="text-blue-300 hover:text-blue-200 underline underline-offset-2" href="https://www.instructables.com/Speech-Recognition-With-an-Arduino-Nano/" target="_blank" rel="noopener noreferrer">„Speech Recognition With an Arduino Nano”</a> (licencja GPL). W ramach projektu zbudowałem układ, zebrałem dane i wytrenowałem wzorce dla polskiego słownika oraz dodałem interfejs na ekranie OLED. Szczegółowy opis znajdziesz w <a class="text-blue-300 hover:text-blue-200 underline underline-offset-2" href="https://github.com/LukaszSmichurski/Autonomiczny-System-Rozpoznawania-Mowy-Arduino-/blob/main/opis_projektu.pdf" target="_blank" rel="noopener noreferrer">dokumentacji PDF</a>.</p>
+      </div>
+    </section>
+
+    <!-- Nawigacja między projektami -->
+    <nav class="grid grid-cols-2 gap-4 pt-8 border-t border-white/10" aria-label="Inne projekty">
+      <a href="../syntezator/" class="group glass rounded-xl p-4 sm:p-5">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1"><i class="fa-solid fa-arrow-left mr-1.5"></i>Poprzedni</p>
+        <p class="font-display font-semibold text-white group-hover:text-blue-300 transition-colors">Syntezator RP2040</p>
+      </a>
+      <a href="../detekcja-kolorow/" class="group glass rounded-xl p-4 sm:p-5 text-right">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1">Następny<i class="fa-solid fa-arrow-right ml-1.5"></i></p>
+        <p class="font-display font-semibold text-white group-hover:text-blue-300 transition-colors">Detekcja kolorów</p>
+      </a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer mt-16 sm:mt-20">
+    <div class="site-footer__inner">
+      <div class="site-footer__ornament" aria-hidden="true"><span></span></div>
+      <p class="site-footer__text font-mono">Łukasz Śmichurski · Zalasewo · Politechnika Poznańska</p>
+      <div class="site-footer__links">
+        <a href="https://www.linkedin.com/in/%C5%82ukasz-%C5%9Bmichurski-4b88043a8/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin text-lg"></i></a>
+        <a href="https://github.com/LukaszSmichurski" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github text-lg"></i></a>
+        <a href="mailto:smichluk@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope text-lg"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../../js/scripts.js"></script>
+</body>
+</html>

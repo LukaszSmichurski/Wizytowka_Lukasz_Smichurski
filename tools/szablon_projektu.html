@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}} — Portfolio Łukasz Śmichurski</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{URL}}">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Favicons & manifest -->
+<link rel="icon" type="image/x-icon" href="../../favicon_io/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon_io/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../favicon_io/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+
+<!-- Social meta -->
+<meta property="og:title" content="{{TITLE}} — Łukasz Śmichurski">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:image" content="https://smichurski.pl/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+
+<body class="min-h-screen text-slate-100 relative overflow-x-hidden">
+
+  <!-- Zdjęcie w tle -->
+  <div class="fixed inset-0 -z-50" style="background-image: url('../../images/6.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;"></div>
+  <div class="fixed inset-0 -z-10 bg-slate-900/70"></div>
+  <div class="fixed inset-0 -z-10 bg-gradient-to-b from-slate-900/20 via-transparent to-slate-900/50"></div>
+
+  <!-- Nawigacja -->
+  <nav class="sticky top-0 z-50 w-full glass border-x-0 border-t-0 py-4">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+      <a href="../../portfolio.html#projekty" class="flex items-center gap-2.5 font-display font-semibold text-white hover:text-blue-300 transition-colors duration-300">
+        <i class="fa-solid fa-arrow-left text-sm text-blue-300"></i> Portfolio
+      </a>
+      <a href="{{REPO}}" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-300 hover:text-white transition-colors duration-300 flex items-center gap-2">
+        <i class="fa-brands fa-github text-lg"></i><span class="hidden sm:inline">Repozytorium</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="relative mx-auto max-w-4xl px-5 sm:px-8 pt-12 sm:pt-16 pb-6">
+
+    <!-- Nagłówek -->
+    <header class="mb-10">
+      <p class="font-mono text-xs sm:text-sm tracking-[0.25em] text-blue-300/80 uppercase mb-3">{{CATEGORY}}</p>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-5">{{TITLE}}</h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">{{LEAD}}</p>
+      <div class="flex flex-wrap gap-2 mb-7">
+          {{CHIPS}}
+      </div>
+      <div class="flex flex-wrap gap-3">
+          {{BUTTONS}}
+      </div>{{LIVE_NOTE}}
+    </header>
+{{HERO}}
+
+    <!-- Parametry -->
+    <section class="mb-14" aria-label="Kluczowe parametry">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+{{SPECS}}
+      </div>
+    </section>
+{{SECTIONS}}
+
+    <!-- Nawigacja między projektami -->
+    <nav class="grid grid-cols-2 gap-4 pt-8 border-t border-white/10" aria-label="Inne projekty">
+      <a href="../{{PREV_SLUG}}/" class="group glass rounded-xl p-4 sm:p-5">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1"><i class="fa-solid fa-arrow-left mr-1.5"></i>Poprzedni</p>
+        <p class="font-display font-semibold text-white group-hover:text-blue-300 transition-colors">{{PREV_NAME}}</p>
+      </a>
+      <a href="../{{NEXT_SLUG}}/" class="group glass rounded-xl p-4 sm:p-5 text-right">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1">Następny<i class="fa-solid fa-arrow-right ml-1.5"></i></p>
+        <p class="font-display font-semibold text-white group-hover:text-blue-300 transition-colors">{{NEXT_NAME}}</p>
+      </a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer mt-16 sm:mt-20">
+    <div class="site-footer__inner">
+      <div class="site-footer__ornament" aria-hidden="true"><span></span></div>
+      <p class="site-footer__text font-mono">Łukasz Śmichurski · Zalasewo · Politechnika Poznańska</p>
+      <div class="site-footer__links">
+        <a href="https://www.linkedin.com/in/%C5%82ukasz-%C5%9Bmichurski-4b88043a8/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin text-lg"></i></a>
+        <a href="https://github.com/LukaszSmichurski" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github text-lg"></i></a>
+        <a href="mailto:smichluk@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope text-lg"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../../js/scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pico-DualCore-Synth — Portfolio Łukasz Śmichurski</title>
+<meta name="description" content="Dwurdzeniowy syntezator sprzętowy na RP2040: generowanie dźwięku 16 bit / 44,1 kHz przez I2S na jednym rdzeniu, interfejs z oscyloskopem OLED na drugim.">
+<link rel="canonical" href="https://smichurski.pl/projekty/syntezator/">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Favicons & manifest -->
+<link rel="icon" type="image/x-icon" href="../../favicon_io/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon_io/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../favicon_io/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+
+<!-- Social meta -->
+<meta property="og:title" content="Pico-DualCore-Synth — Łukasz Śmichurski">
+<meta property="og:description" content="Dwurdzeniowy syntezator sprzętowy na RP2040: generowanie dźwięku 16 bit / 44,1 kHz przez I2S na jednym rdzeniu, interfejs z oscyloskopem OLED na drugim.">
+<meta property="og:image" content="https://smichurski.pl/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://smichurski.pl/projekty/syntezator/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+
+<body class="min-h-screen text-slate-100 relative overflow-x-hidden">
+
+  <!-- Zdjęcie w tle -->
+  <div class="fixed inset-0 -z-50" style="background-image: url('../../images/6.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;"></div>
+  <div class="fixed inset-0 -z-10 bg-slate-900/70"></div>
+  <div class="fixed inset-0 -z-10 bg-gradient-to-b from-slate-900/20 via-transparent to-slate-900/50"></div>
+
+  <!-- Nawigacja -->
+  <nav class="sticky top-0 z-50 w-full glass border-x-0 border-t-0 py-4">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+      <a href="../../portfolio.html#projekty" class="flex items-center gap-2.5 font-display font-semibold text-white hover:text-blue-300 transition-colors duration-300">
+        <i class="fa-solid fa-arrow-left text-sm text-blue-300"></i> Portfolio
+      </a>
+      <a href="https://github.com/LukaszSmichurski/Pico-DualCore-Synth" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-300 hover:text-white transition-colors duration-300 flex items-center gap-2">
+        <i class="fa-brands fa-github text-lg"></i><span class="hidden sm:inline">Repozytorium</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="relative mx-auto max-w-4xl px-5 sm:px-8 pt-12 sm:pt-16 pb-6">
+
+    <!-- Nagłówek -->
+    <header class="mb-10">
+      <p class="font-mono text-xs sm:text-sm tracking-[0.25em] text-blue-300/80 uppercase mb-3">Systemy wbudowane · DSP</p>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-5">Pico-DualCore-Synth</h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">Cyfrowy syntezator czasu rzeczywistego zbudowany od podstaw na mikrokontrolerze YD-RP2040 (wariant Raspberry Pi Pico). Jeden rdzeń zajmuje się wyłącznie generowaniem dźwięku, drugi obsługuje klawiaturę, potencjometr i ekran — dzięki temu dźwięk nie przerywa się nawet podczas rysowania interfejsu.</p>
+      <div class="flex flex-wrap gap-2 mb-7">
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-blue-500/15 border-blue-400/30 text-blue-100">C++</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">RP2040</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">I2S</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">DSP</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">OLED</span>
+      </div>
+      <div class="flex flex-wrap gap-3">
+          <a href="https://github.com/LukaszSmichurski/Pico-DualCore-Synth" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm transition-colors duration-300">
+            <i class="fa-brands fa-github text-base"></i> Kod na GitHubie
+          </a>
+      </div>
+    </header>
+
+    <figure class="glass rounded-2xl overflow-hidden mb-10">
+      <img src="../../images/projekty/syntezator-1.webp" alt="Syntezator na płytce stykowej: RP2040, przetwornik DAC, ekran OLED i potencjometr" class="w-full max-h-[520px] object-cover">
+    </figure>
+
+    <!-- Parametry -->
+    <section class="mb-14" aria-label="Kluczowe parametry">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass rounded-xl p-4 sm:p-5">
+          <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">Rdzenie</p>
+          <p class="font-display text-xl sm:text-2xl font-semibold text-white leading-tight">2</p>
+          <p class="text-slate-400 text-xs mt-1">DSP · interfejs</p>
+        </div>
+        <div class="glass rounded-xl p-4 sm:p-5">
+          <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">Audio</p>
+          <p class="font-display text-xl sm:text-2xl font-semibold text-white leading-tight">16 bit / 44,1 kHz</p>
+          <p class="text-slate-400 text-xs mt-1">I2S → DAC UDA1334A</p>
+        </div>
+        <div class="glass rounded-xl p-4 sm:p-5">
+          <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">Kształty fali</p>
+          <p class="font-display text-xl sm:text-2xl font-semibold text-white leading-tight">4</p>
+          <p class="text-slate-400 text-xs mt-1">prostokąt, piła, trójkąt, szum</p>
+        </div>
+        <div class="glass rounded-xl p-4 sm:p-5">
+          <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">Skala</p>
+          <p class="font-display text-xl sm:text-2xl font-semibold text-white leading-tight">12 tonów</p>
+          <p class="text-slate-400 text-xs mt-1">oktawy od −2 do +2</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">01</span>
+        <i class="fa-solid fa-bullseye text-blue-300 text-lg"></i> Cel projektu
+      </h2>
+      <div class="glass rounded-2xl p-6 sm:p-8 text-slate-300 leading-relaxed space-y-4">
+        <p>Generowanie dźwięku wymaga bardzo równego taktu — 44 100 próbek na sekundę, bez żadnych przerw. Jednocześnie instrument musi płynnie reagować na klawisze, pokrętło i odświeżać ekran.</p>
+        <p>W jednej pętli programu te zadania wzajemnie by się zakłócały: każde rysowanie ekranu powodowałoby trzaski w dźwięku. Celem było rozdzielenie ich tak, żeby tor audio działał niezależnie od interfejsu.</p>
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">02</span>
+        <i class="fa-solid fa-microchip text-blue-300 text-lg"></i> Rozwiązanie
+      </h2>
+      <ol class="space-y-4">
+        <li class="glass rounded-xl p-5 flex gap-4">
+          <span class="shrink-0 w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 font-mono text-sm text-blue-200 flex items-center justify-center">1</span>
+          <div>
+            <p class="font-semibold text-white mb-1">Rdzeń 1 — silnik audio</p>
+            <p class="text-slate-300 text-sm leading-relaxed">Akumulator fazy generuje jeden z czterech kształtów fali, obwiednia ADSR (maszyna stanów) nadaje dźwiękowi narastanie i wybrzmienie, a próbki trafiają przez I2S do przetwornika DAC.</p>
+          </div>
+        </li>
+        <li class="glass rounded-xl p-5 flex gap-4">
+          <span class="shrink-0 w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 font-mono text-sm text-blue-200 flex items-center justify-center">2</span>
+          <div>
+            <p class="font-semibold text-white mb-1">Rdzeń 0 — interfejs</p>
+            <p class="text-slate-300 text-sm leading-relaxed">Skanowanie klawiatury matrycowej 4×4 z własnym debouncingiem, odczyt potencjometru i rysowanie interfejsu na ekranie OLED.</p>
+          </div>
+        </li>
+        <li class="glass rounded-xl p-5 flex gap-4">
+          <span class="shrink-0 w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 font-mono text-sm text-blue-200 flex items-center justify-center">3</span>
+          <div>
+            <p class="font-semibold text-white mb-1">Komunikacja między rdzeniami</p>
+            <p class="text-slate-300 text-sm leading-relaxed">Stan instrumentu (częstotliwość, kształt fali, nuta wciśnięta) jest współdzielony przez zmienne <code class="font-mono text-blue-200">extern volatile</code>. Rdzeń audio co czwartą próbkę zapisuje do bufora, który rdzeń interfejsu rysuje jako oscyloskop na żywo.</p>
+          </div>
+        </li>
+        <li class="glass rounded-xl p-5 flex gap-4">
+          <span class="shrink-0 w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 font-mono text-sm text-blue-200 flex items-center justify-center">4</span>
+          <div>
+            <p class="font-semibold text-white mb-1">Potencjometr w trzech trybach</p>
+            <p class="text-slate-300 text-sm leading-relaxed">Jedno pokrętło steruje — zależnie od trybu — płynnym podciąganiem wysokości dźwięku, czasem wybrzmienia lub przesunięciem oktawy.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">03</span>
+        <i class="fa-solid fa-code text-blue-300 text-lg"></i> Fragment kodu
+      </h2>
+      <figure class="rounded-2xl overflow-hidden border border-white/10 bg-slate-950/85 shadow-xl">
+        <figcaption class="flex items-center justify-between px-5 py-3 border-b border-white/10 font-mono text-xs text-slate-400">
+          <span><i class="fa-regular fa-file-code mr-2 text-blue-300"></i>SilnikAudio.cpp</span>
+          <span class="hidden sm:inline">obwiednia ADSR i wyjście I2S</span>
+        </figcaption>
+        <pre class="overflow-x-auto text-[13px] leading-relaxed"><code class="language-cpp !bg-transparent !p-5">// --- MASZYNA STANÓW ADSR (rdzeń 1, wywoływana dla każdej próbki) ---
+switch (envState) {
+  case ATTACK:
+    envVal += attackStep;
+    if (envVal &gt;= 1.0) { envVal = 1.0; envState = DECAY; }
+    break;
+  case DECAY:
+    envVal -= decayStep;
+    if (envVal &lt;= 0.5) { envVal = 0.5; envState = SUSTAIN; }
+    break;
+  case SUSTAIN:
+    envVal = 0.5;
+    break;
+  case RELEASE:
+    envVal -= releaseStep;
+    if (envVal &lt;= 0.0) { envVal = 0.0; envState = IDLE; }
+    break;
+  case IDLE:
+    envVal = 0.0;
+    break;
+}
+
+int16_t finalSample = (int16_t)(rawSample * envVal);
+i2s.write(finalSample);   // lewy kanał
+i2s.write(finalSample);   // prawy kanał</code></pre>
+      </figure>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">04</span>
+        <i class="fa-solid fa-folder-tree text-blue-300 text-lg"></i> Architektura i sprzęt
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="rounded-2xl border border-white/10 bg-slate-950/85 p-5 overflow-x-auto shadow-xl">
+<pre class="text-xs sm:text-[13px] font-mono text-slate-300 leading-loose">Pico-DualCore-Synth/
+├── Syntezator.ino          <span class="text-slate-500"># setup / loop obu rdzeni</span>
+├── SilnikAudio.cpp         <span class="text-slate-500"># DSP, ADSR, I2S (rdzeń 1)</span>
+├── Kontroler.cpp           <span class="text-slate-500"># logika UI, tryby</span>
+├── Klawiatura.cpp          <span class="text-slate-500"># matryca 4×4, debouncing</span>
+├── Ekran.cpp               <span class="text-slate-500"># OLED, oscyloskop</span>
+└── Zmienne.h               <span class="text-slate-500"># stan współdzielony</span></pre>
+      </div>
+      <div class="glass rounded-2xl p-6">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-slate-400 mb-4">Sprzęt</p>
+        <ul class="space-y-2.5 text-sm text-slate-300">
+          <li><span class="text-white font-medium">MCU:</span> YD-RP2040 (kompatybilny z Raspberry Pi Pico)</li>
+          <li><span class="text-white font-medium">Audio:</span> przetwornik DAC I2S UDA1334A (CJMCU-1334)</li>
+          <li><span class="text-white font-medium">Ekran:</span> OLED 1,3" I2C (SH1106)</li>
+          <li><span class="text-white font-medium">Wejścia:</span> klawiatura matrycowa 4×4, potencjometr 10 kΩ</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">05</span>
+        <i class="fa-solid fa-images text-blue-300 text-lg"></i> Galeria
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <figure class="glass rounded-2xl overflow-hidden">
+          <a href="../../images/projekty/syntezator-1.webp" target="_blank" rel="noopener">
+            <img src="../../images/projekty/syntezator-1.webp" alt="Syntezator z góry" loading="lazy" class="w-full h-64 object-cover hover:scale-[1.02] transition-transform duration-500">
+          </a>
+          <figcaption class="px-4 py-3 text-xs text-slate-400 font-mono">Prototyp na płytce stykowej</figcaption>
+        </figure>
+        <figure class="glass rounded-2xl overflow-hidden">
+          <a href="../../images/projekty/syntezator-2.webp" target="_blank" rel="noopener">
+            <img src="../../images/projekty/syntezator-2.webp" alt="Syntezator w działaniu" loading="lazy" class="w-full h-64 object-cover hover:scale-[1.02] transition-transform duration-500">
+          </a>
+          <figcaption class="px-4 py-3 text-xs text-slate-400 font-mono">Syntezator w działaniu</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Nawigacja między projektami -->
+    <nav class="grid grid-cols-2 gap-4 pt-8 border-t border-white/10" aria-label="Inne projekty">
+      <a href="../fintech-dashboard/" class="group glass rounded-xl p-4 sm:p-5">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1"><i class="fa-solid fa-arrow-left mr-1.5"></i>Poprzedni</p>
+        <p class="font-display font-semibold text-white group-hover:text-blue-300 transition-colors">Fintech Dashboard</p>
+      </a>
+      <a href="../rozpoznawanie-mowy/" class="group glass rounded-xl p-4 sm:p-5 text-right">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1">Następny<i class="fa-solid fa-arrow-right ml-1.5"></i></p>
+        <p class="font-display font-semibold text-white group-hover:text-blue-300 transition-colors">Rozpoznawanie mowy</p>
+      </a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer mt-16 sm:mt-20">
+    <div class="site-footer__inner">
+      <div class="site-footer__ornament" aria-hidden="true"><span></span></div>
+      <p class="site-footer__text font-mono">Łukasz Śmichurski · Zalasewo · Politechnika Poznańska</p>
+      <div class="site-footer__links">
+        <a href="https://www.linkedin.com/in/%C5%82ukasz-%C5%9Bmichurski-4b88043a8/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin text-lg"></i></a>
+        <a href="https://github.com/LukaszSmichurski" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github text-lg"></i></a>
+        <a href="mailto:smichluk@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope text-lg"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../../js/scripts.js"></script>
+</body>
+</html>

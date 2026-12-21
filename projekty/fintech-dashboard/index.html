@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fintech Portfolio &amp; Strategy Dashboard — Portfolio Łukasz Śmichurski</title>
+<meta name="description" content="Interaktywna aplikacja w Pythonie i Streamlit do porównywania stóp zwrotu indeksów, ETF-ów i instrumentów strategii GEM na danych z Yahoo Finance.">
+<link rel="canonical" href="https://smichurski.pl/projekty/fintech-dashboard/">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Favicons & manifest -->
+<link rel="icon" type="image/x-icon" href="../../favicon_io/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon_io/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../favicon_io/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+
+<!-- Social meta -->
+<meta property="og:title" content="Fintech Portfolio &amp; Strategy Dashboard — Łukasz Śmichurski">
+<meta property="og:description" content="Interaktywna aplikacja w Pythonie i Streamlit do porównywania stóp zwrotu indeksów, ETF-ów i instrumentów strategii GEM na danych z Yahoo Finance.">
+<meta property="og:image" content="https://smichurski.pl/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://smichurski.pl/projekty/fintech-dashboard/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+
+<body class="min-h-screen text-slate-100 relative overflow-x-hidden">
+
+  <!-- Zdjęcie w tle -->
+  <div class="fixed inset-0 -z-50" style="background-image: url('../../images/6.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;"></div>
+  <div class="fixed inset-0 -z-10 bg-slate-900/70"></div>
+  <div class="fixed inset-0 -z-10 bg-gradient-to-b from-slate-900/20 via-transparent to-slate-900/50"></div>
+
+  <!-- Nawigacja -->
+  <nav class="sticky top-0 z-50 w-full glass border-x-0 border-t-0 py-4">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+      <a href="../../portfolio.html#projekty" class="flex items-center gap-2.5 font-display font-semibold text-white hover:text-blue-300 transition-colors duration-300">
+        <i class="fa-solid fa-arrow-left text-sm text-blue-300"></i> Portfolio
+      </a>
+      <a href="https://github.com/LukaszSmichurski/Stock_Market_App" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-300 hover:text-white transition-colors duration-300 flex items-center gap-2">
+        <i class="fa-brands fa-github text-lg"></i><span class="hidden sm:inline">Repozytorium</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="relative mx-auto max-w-4xl px-5 sm:px-8 pt-12 sm:pt-16 pb-6">
+
+    <!-- Nagłówek -->
+    <header class="mb-10">
+      <p class="font-mono text-xs sm:text-sm tracking-[0.25em] text-blue-300/80 uppercase mb-3">Aplikacja webowa · Analiza danych</p>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-5">Fintech Portfolio &amp; Strategy Dashboard</h1>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">Interaktywna aplikacja webowa do porównywania stóp zwrotu instrumentów finansowych. Pobiera bieżące notowania z Yahoo Finance, normalizuje je do wspólnej bazy i pokazuje na jednym wykresie — zarówno dla wybranych indeksów, jak i dla zestawu instrumentów strategii GEM (Dual Momentum).</p>
+      <div class="flex flex-wrap gap-2 mb-7">
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-blue-500/15 border-blue-400/30 text-blue-100">Python</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">Streamlit</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">Pandas</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">Plotly</span>
+          <span class="px-3 py-1 rounded-full border text-xs font-mono bg-white/5 border-white/10 text-slate-300">yfinance</span>
+      </div>
+      <div class="flex flex-wrap gap-3">
+          <a href="https://stock-market-app-smichurski.streamlit.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors duration-300">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Otwórz aplikację
+          </a>
+          <a href="https://github.com/LukaszSmichurski/Stock_Market_App" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm transition-colors duration-300">
+            <i class="fa-brands fa-github text-base"></i> Kod na GitHubie
+          </a>
+      </div>
+        <p class="mt-4 text-xs text-slate-400 flex items-center gap-2"><i class="fa-solid fa-moon text-slate-500"></i> Aplikacja działa na darmowym hostingu Streamlit — po dłuższej nieaktywności usypia, a jej wybudzenie trwa do minuty.</p>
+    </header>
+
+
+    <!-- Parametry -->
+    <section class="mb-14" aria-label="Kluczowe parametry">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass rounded-xl p-4 sm:p-5">
+          <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">Tryby analizy</p>
+          <p class="font-display text-xl sm:text-2xl font-semibold text-white leading-tight">2</p>
+          <p class="text-slate-400 text-xs mt-1">własny wybór · strategia GEM</p>
+        </div>
+        <div class="glass rounded-xl p-4 sm:p-5">
+          <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">Instrumenty</p>
+          <p class="font-display text-xl sm:text-2xl font-semibold text-white leading-tight">14</p>
+          <p class="text-slate-400 text-xs mt-1">indeksy i ETF-y USA / UCITS</p>
+        </div>
+        <div class="glass rounded-xl p-4 sm:p-5">
+          <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">Okres</p>
+          <p class="font-display text-xl sm:text-2xl font-semibold text-white leading-tight">1 mies. – 5 lat</p>
+          <p class="text-slate-400 text-xs mt-1">do wyboru w panelu</p>
+        </div>
+        <div class="glass rounded-xl p-4 sm:p-5">
+          <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">Dane</p>
+          <p class="font-display text-xl sm:text-2xl font-semibold text-white leading-tight">Yahoo Finance</p>
+          <p class="text-slate-400 text-xs mt-1">z cache @st.cache_data</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">01</span>
+        <i class="fa-solid fa-bullseye text-blue-300 text-lg"></i> Cel projektu
+      </h2>
+      <div class="glass rounded-2xl p-6 sm:p-8 text-slate-300 leading-relaxed space-y-4">
+        <p>Chciałem mieć jedno miejsce, w którym szybko sprawdzę, jak w tym samym okresie zachowywały się różne aktywa — indeksy z kilku rynków, ETF-y i obligacje — bez ręcznego przeliczania w arkuszu.</p>
+        <p>Drugim celem było przygotowanie podglądu instrumentów strategii <strong class="text-white">Global Equities Momentum</strong> Gary’ego Antonacciego, zarówno w wersji oryginalnej (ETF-y z USA), jak i europejskiej (ETF-y UCITS dostępne u polskich brokerów).</p>
+      </div>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">02</span>
+        <i class="fa-solid fa-gears text-blue-300 text-lg"></i> Jak to działa
+      </h2>
+      <ol class="space-y-4">
+        <li class="glass rounded-xl p-5 flex gap-4">
+          <span class="shrink-0 w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 font-mono text-sm text-blue-200 flex items-center justify-center">1</span>
+          <div>
+            <p class="font-semibold text-white mb-1">Wybór parametrów</p>
+            <p class="text-slate-300 text-sm leading-relaxed">W panelu bocznym wybierasz tryb (własne instrumenty lub GEM), wariant strategii i okres — od miesiąca do pięciu lat.</p>
+          </div>
+        </li>
+        <li class="glass rounded-xl p-5 flex gap-4">
+          <span class="shrink-0 w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 font-mono text-sm text-blue-200 flex items-center justify-center">2</span>
+          <div>
+            <p class="font-semibold text-white mb-1">Pobranie danych</p>
+            <p class="text-slate-300 text-sm leading-relaxed">Ceny zamknięcia pobierane są przez bibliotekę <code class="font-mono text-blue-200">yfinance</code>. Wyniki są cache’owane, więc ponowne zapytanie o te same dane nie obciąża API.</p>
+          </div>
+        </li>
+        <li class="glass rounded-xl p-5 flex gap-4">
+          <span class="shrink-0 w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 font-mono text-sm text-blue-200 flex items-center justify-center">3</span>
+          <div>
+            <p class="font-semibold text-white mb-1">Normalizacja do 100</p>
+            <p class="text-slate-300 text-sm leading-relaxed">Każdy szereg jest dzielony przez swoją pierwszą wartość, dzięki czemu instrumenty o zupełnie różnych cenach da się porównać na jednym wykresie.</p>
+          </div>
+        </li>
+        <li class="glass rounded-xl p-5 flex gap-4">
+          <span class="shrink-0 w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/30 font-mono text-sm text-blue-200 flex items-center justify-center">4</span>
+          <div>
+            <p class="font-semibold text-white mb-1">Wizualizacja</p>
+            <p class="text-slate-300 text-sm leading-relaxed">Wykres liniowy Plotly w ciemnym motywie oraz kafelki KPI z aktualną ceną i stopą zwrotu, kolorowane na zielono lub czerwono.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">03</span>
+        <i class="fa-solid fa-code text-blue-300 text-lg"></i> Fragment kodu
+      </h2>
+      <figure class="rounded-2xl overflow-hidden border border-white/10 bg-slate-950/85 shadow-xl">
+        <figcaption class="flex items-center justify-between px-5 py-3 border-b border-white/10 font-mono text-xs text-slate-400">
+          <span><i class="fa-regular fa-file-code mr-2 text-blue-300"></i>app.py</span>
+          <span class="hidden sm:inline">normalizacja i stopa zwrotu</span>
+        </figcaption>
+        <pre class="overflow-x-auto text-[13px] leading-relaxed"><code class="language-python !bg-transparent !p-5">ceny = fetch_data(wybrane_tickery, start_date, end_date)
+
+# Normalizacja: każdy instrument startuje od 100
+normalized_data = ceny / ceny.iloc[0] * 100
+
+# Stopa zwrotu w wybranym okresie [%]
+rate_of_return = (ceny.iloc[-1] - ceny.iloc[0]) / ceny.iloc[0] * 100
+
+fig = px.line(normalized_data, template="plotly_dark")
+st.plotly_chart(fig, use_container_width=True)</code></pre>
+      </figure>
+    </section>
+
+    <section class="mb-14">
+      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-5 flex items-center gap-3">
+        <span class="font-mono text-sm text-blue-300/80">04</span>
+        <i class="fa-solid fa-folder-tree text-blue-300 text-lg"></i> Architektura
+      </h2>
+      <p class="text-slate-400 text-sm mb-4">Kod jest podzielony zgodnie z zasadą separacji odpowiedzialności — interfejs, logika i konfiguracja żyją w osobnych modułach.</p>
+      <div class="rounded-2xl border border-white/10 bg-slate-950/85 p-5 overflow-x-auto shadow-xl">
+<pre class="text-xs sm:text-[13px] font-mono text-slate-300 leading-loose">Stock_Market_App/
+├── app.py                  <span class="text-slate-500"># interfejs (Streamlit)</span>
+├── logic.py                <span class="text-slate-500"># pobieranie danych, okresy</span>
+├── config.py               <span class="text-slate-500"># słowniki instrumentów</span>
+└── requirements.txt        <span class="text-slate-500"># zależności</span></pre>
+      </div>
+    </section>
+
+    <!-- Nawigacja między projektami -->
+    <nav class="grid grid-cols-2 gap-4 pt-8 border-t border-white/10" aria-label="Inne projekty">
+      <a href="../detekcja-kolorow/" class="group glass rounded-xl p-4 sm:p-5">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1"><i class="fa-solid fa-arrow-left mr-1.5"></i>Poprzedni</p>
+        <p class="font-display font-semibold text-white group-hover:text-blue-300 transition-colors">Detekcja kolorów</p>
+      </a>
+      <a href="../syntezator/" class="group glass rounded-xl p-4 sm:p-5 text-right">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1">Następny<i class="fa-solid fa-arrow-right ml-1.5"></i></p>
+        <p class="font-display font-semibold text-white group-hover:text-blue-300 transition-colors">Syntezator RP2040</p>
+      </a>
+    </nav>
+
+  </main>
+
+  <footer class="site-footer mt-16 sm:mt-20">
+    <div class="site-footer__inner">
+      <div class="site-footer__ornament" aria-hidden="true"><span></span></div>
+      <p class="site-footer__text font-mono">Łukasz Śmichurski · Zalasewo · Politechnika Poznańska</p>
+      <div class="site-footer__links">
+        <a href="https://www.linkedin.com/in/%C5%82ukasz-%C5%9Bmichurski-4b88043a8/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin text-lg"></i></a>
+        <a href="https://github.com/LukaszSmichurski" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github text-lg"></i></a>
+        <a href="mailto:smichluk@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope text-lg"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <script src="../../js/scripts.js"></script>
+</body>
+</html>
