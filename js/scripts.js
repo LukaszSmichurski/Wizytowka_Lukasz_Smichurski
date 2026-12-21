@@ -1,47 +1,22 @@
-/* Shared interactive scripts: mobile menu, FAQ, reveal-on-scroll, tilt+glare, parallax background */
+/* Shared interactive scripts: mobile menu, reveal-on-scroll, tilt+glare */
 
 // Mobile menu toggle (safe if element absent)
 (function(){
   const hamburger = document.getElementById('hamburger');
   const mobileNav = document.getElementById('mobileNav');
-  if (hamburger && mobileNav) {
-    hamburger.addEventListener('click', () => {
-      mobileNav.classList.toggle('hidden');
-      mobileNav.classList.toggle('flex');
-    });
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileNav.classList.add('hidden');
-        mobileNav.classList.remove('flex');
-      });
-    });
-  }
-})();
+  if (!hamburger || !mobileNav) return;
 
-// FAQ accordion
-(function(){
-  document.querySelectorAll('.faq-question').forEach(question => {
-    question.addEventListener('click', () => {
-      const item = question.closest('.faq-item');
-      const answer = item.querySelector('.faq-answer');
-      const isOpen = item.classList.contains('active');
+  const setOpen = (open) => {
+    mobileNav.classList.toggle('hidden', !open);
+    mobileNav.classList.toggle('flex', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+  };
 
-      document.querySelectorAll('.faq-item').forEach(other => {
-        if (other !== item) {
-          other.classList.remove('active');
-          const ans = other.querySelector('.faq-answer');
-          if (ans) ans.style.maxHeight = null;
-        }
-      });
-
-      if (isOpen) {
-        item.classList.remove('active');
-        answer.style.maxHeight = null;
-      } else {
-        item.classList.add('active');
-        answer.style.maxHeight = answer.scrollHeight + 'px';
-      }
-    });
+  hamburger.addEventListener('click', () => {
+    setOpen(mobileNav.classList.contains('hidden'));
+  });
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setOpen(false));
   });
 })();
 
@@ -67,30 +42,32 @@
   });
 })();
 
-// Apple-like interactive tilt + glare on .glass tiles
+// Interactive tilt + glare on .glass tiles (smaller angle on large tiles)
 (function(){
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if ('ontouchstart' in window) return; // skip on touch devices
+  if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return; // skip on touch devices
 
-  const maxTilt = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tilt-max')) || 12;
+  const maxTilt = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tilt-max')) || 10;
+  const LARGE_TILE = 600; // px; wide tiles tilt only slightly
   const tiles = Array.from(document.querySelectorAll('main .glass'));
+
   tiles.forEach(tile => {
     tile.classList.add('interactive');
+    let tilt = maxTilt;
+
     const onMove = (e) => {
       const rect = tile.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width;
       const y = (e.clientY - rect.top) / rect.height;
-      const px = (x * 100).toFixed(2) + '%';
-      const py = (y * 100).toFixed(2) + '%';
-      const rotY = (x - 0.5) * maxTilt; // degrees
-      const rotX = (0.5 - y) * maxTilt;
-      const depth = 10;
-      tile.style.setProperty('--px', px);
-      tile.style.setProperty('--py', py);
-      tile.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(${depth}px) scale(1.02)`;
+      tile.style.setProperty('--px', (x * 100).toFixed(2) + '%');
+      tile.style.setProperty('--py', (y * 100).toFixed(2) + '%');
+      const rotY = (x - 0.5) * tilt;
+      const rotX = (0.5 - y) * tilt;
+      tile.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(10px) scale(1.02)`;
     };
 
-    const onEnter = (e) => {
+    const onEnter = () => {
+      tilt = tile.offsetWidth > LARGE_TILE ? maxTilt * 0.25 : maxTilt;
       tile.style.transition = 'transform 120ms linear';
       tile.addEventListener('pointermove', onMove);
     };
@@ -107,21 +84,4 @@
     tile.addEventListener('pointerleave', onLeave);
     tile.addEventListener('pointercancel', onLeave);
   });
-})();
-
-// Parallax background: moves bg-photo slightly slower than scroll
-(function(){
-  const scroller = () => {
-    const els = document.querySelectorAll('.bg-photo');
-    if (!els.length) return;
-    const y = window.scrollY;
-    els.forEach(el => {
-      const speed = parseFloat(el.getAttribute('data-parallax-speed')) || 0.35;
-      el.style.backgroundPosition = `center ${-y * speed}px`;
-    });
-  };
-  window.addEventListener('scroll', scroller, { passive: true });
-  window.addEventListener('resize', scroller);
-  // init
-  scroller();
 })();

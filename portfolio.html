@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wizytówka — Łukasz Śmichurski</title>
+<title>Portfolio — Łukasz Śmichurski</title>
 <meta name="description" content="Portfolio inżynierskie: projekty z automatyki, robotyki i programowania. C/C++, Python, PLC, ROS.">
+<link rel="canonical" href="https://smichurski.pl/portfolio.html">
 
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -16,7 +17,18 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
-<link rel="manifest" href="favicon_io/site.webmanifest">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Social meta -->
+<meta property="og:title" content="Portfolio — Łukasz Śmichurski">
+<meta property="og:description" content="Projekty z elektroniki, robotyki i programowania: C++, Python, RP2040, Arduino, OpenCV.">
+<meta property="og:image" content="https://smichurski.pl/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://smichurski.pl/portfolio.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -24,7 +36,7 @@
 <body class="min-h-screen text-slate-100 relative overflow-x-hidden">
 
   <!-- Warstwa ze zdjęciem w tle -->
-  <div class="fixed top-0 left-0 w-screen h-screen -z-50" style="background-image: url('images/6.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;"></div>
+  <div class="fixed inset-0 -z-50" style="background-image: url('images/6.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;"></div>
 
   <div class="fixed inset-0 -z-10 bg-slate-900/60"></div>
   <div class="fixed inset-0 -z-10 bg-gradient-to-b from-slate-900/20 via-transparent to-slate-900/40"></div>
@@ -56,7 +68,7 @@
         Jestem studentem 3. roku Automatyki i Robotyki na Politechnice Poznańskiej. Na moim kierunku najbardziej interesują mnie zagadnienia związane
          z programowaniem, przetwarzaniem sygnałów, techniką cyfrową oraz robotyką. W wolnym czasie lubię uprawiać sport, w szczególności koszykówkę,
          natomiast swoje zainteresowania techniczne rozwijam w kole naukowym RAI na Politechnice Poznańskiej.
-          W ramach koła realizuję projekt z zakresu robotyki mobilnej, polegający na budowie autonomicznego robota mobilnego wykrywajcego ogień
+          W ramach koła realizuję projekt z zakresu robotyki mobilnej, polegający na budowie autonomicznego robota mobilnego wykrywającego ogień
         i samoczynnie gaszącego go przy użyciu strumienia wody.
       </p>
       <div class="flex flex-wrap gap-2.5">
@@ -74,7 +86,7 @@
         <i class="fa-solid fa-diagram-project text-blue-300"></i> Wybrane projekty
       </h2>
 
-      <!-- NOWY WYRÓŻNIONY PROJEKT: Fintech Dashboard -->
+      <!-- Wyróżniony projekt: Fintech Dashboard -->
       <article class="glass rounded-2xl shadow-2xl overflow-hidden flex flex-col group border-2 border-blue-500/40 hover:border-blue-400 transition duration-300 relative mb-14 bg-blue-900/10">
         <!-- Odznaka Wyróżnienia -->
         <div class="absolute top-0 right-0 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs sm:text-sm font-bold px-5 py-2 rounded-bl-xl z-20 shadow-lg flex items-center gap-2">
@@ -86,60 +98,60 @@
           <!-- Tytuł i Przycisk Live -->
           <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6 mt-4 md:mt-0">
             <div>
-              <h3 class="font-display text-3xl font-bold text-white mb-2">📈 Fintech Portfolio & Strategy Dashboard</h3>
-              <p class="text-blue-400 font-mono text-sm mb-4"><i class="fa-solid fa-chart-line"></i> Quantitative Strategy Automation & Analysis</p>
+              <h3 class="font-display text-3xl font-bold text-white mb-2">Fintech Portfolio &amp; Strategy Dashboard</h3>
+              <p class="text-blue-400 font-mono text-sm mb-4"><i class="fa-solid fa-chart-line"></i> Analiza i automatyzacja strategii ilościowych</p>
             </div>
-            <a href="https://stock-market-app-smichurski.streamlit.app" target="_blank" class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-100 hover:text-white font-semibold border border-blue-500/50 hover:border-blue-500 transition-all duration-300 shadow-[0_0_15px_rgba(59,130,246,0.3)] hover:shadow-[0_0_25px_rgba(59,130,246,0.6)]">
+            <a href="https://stock-market-app-smichurski.streamlit.app" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-100 hover:text-white font-semibold border border-blue-500/50 hover:border-blue-500 transition-all duration-300 shadow-[0_0_15px_rgba(59,130,246,0.3)] hover:shadow-[0_0_25px_rgba(59,130,246,0.6)]">
               <i class="fa-solid fa-arrow-up-right-from-square"></i> Zobacz aplikację
             </a>
           </div>
           
           <blockquote class="border-l-4 border-blue-500 pl-5 py-2 mb-8 text-slate-300 italic bg-white/5 rounded-r-lg">
-            An interactive web application for portfolio analysis, financial instrument return comparison, and quantitative strategy automation (Dual Momentum / GEM).
+            Interaktywna aplikacja webowa do analizy portfela, porównywania stóp zwrotu instrumentów finansowych i automatyzacji strategii ilościowych (Dual Momentum / GEM).
           </blockquote>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-8">
             <!-- O Projekcie -->
             <div>
-              <h4 class="text-white font-semibold text-xl mb-5 flex items-center gap-2"><i class="fa-solid fa-rocket text-blue-400"></i> About the Project</h4>
+              <h4 class="text-white font-semibold text-xl mb-5 flex items-center gap-2"><i class="fa-solid fa-rocket text-blue-400"></i> O projekcie</h4>
               <p class="text-slate-300 text-sm leading-relaxed mb-5">
-                This project was created for modern investors looking for tools based on hard data and proven quantitative strategies. The application combines clean software architecture with advanced visualization of real-time market data fetched from Yahoo Finance.
+                Projekt powstał z myślą o inwestorach, którzy szukają narzędzi opartych na twardych danych i sprawdzonych strategiach ilościowych. Aplikacja łączy przejrzystą architekturę kodu z zaawansowaną wizualizacją bieżących danych rynkowych pobieranych z Yahoo Finance.
               </p>
-              <h5 class="text-white font-medium text-sm mb-3">Key Features:</h5>
+              <h5 class="text-white font-medium text-sm mb-3">Najważniejsze funkcje:</h5>
               <ul class="text-slate-400 text-sm space-y-3">
                 <li class="flex items-start gap-3">
                   <i class="fa-solid fa-check text-blue-500 mt-1"></i>
-                  <span><strong class="text-slate-200">Two Analysis Modes:</strong> Custom Portfolio (compare any stock indices, equities, or cryptocurrencies) & GEM Strategy (Gary Antonacci's Dual Momentum in Original and European UCITS ETF variants).</span>
+                  <span><strong class="text-slate-200">Dwa tryby analizy:</strong> własny portfel (porównanie dowolnych indeksów, akcji lub kryptowalut) oraz strategia GEM (Dual Momentum Gary’ego Antonacciego w wariancie oryginalnym i z europejskimi ETF-ami UCITS).</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <i class="fa-solid fa-check text-blue-500 mt-1"></i>
-                  <span><strong class="text-slate-200">Automatic Normalization:</strong> Recalculating historical valuations to a base of 100, enabling reliable comparisons of growth dynamics across different assets.</span>
+                  <span><strong class="text-slate-200">Automatyczna normalizacja:</strong> przeliczanie historycznych wycen do bazy 100, co pozwala rzetelnie porównywać dynamikę wzrostu różnych aktywów.</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <i class="fa-solid fa-check text-blue-500 mt-1"></i>
-                  <span><strong class="text-slate-200">Professional UI/UX:</strong> KPI tiles with dynamic profit/loss coloring, a dark theme for Plotly charts, and a responsive Streamlit layout with a sidebar.</span>
+                  <span><strong class="text-slate-200">Dopracowany interfejs:</strong> kafelki KPI z dynamicznym kolorowaniem zysku/straty, ciemny motyw wykresów Plotly i responsywny układ Streamlit z panelem bocznym.</span>
                 </li>
               </ul>
             </div>
 
             <!-- Architektura -->
             <div class="flex flex-col">
-              <h4 class="text-white font-semibold text-xl mb-5 flex items-center gap-2"><i class="fa-solid fa-folder-tree text-blue-400"></i> Project Architecture</h4>
-              <p class="text-slate-400 text-sm mb-4">The project is designed following the <em>Separation of Concerns</em> principle:</p>
+              <h4 class="text-white font-semibold text-xl mb-5 flex items-center gap-2"><i class="fa-solid fa-folder-tree text-blue-400"></i> Architektura projektu</h4>
+              <p class="text-slate-400 text-sm mb-4">Projekt jest zbudowany zgodnie z zasadą <em>separacji odpowiedzialności</em> (Separation of Concerns):</p>
               <div class="bg-slate-900/80 p-5 rounded-xl border border-white/10 overflow-x-auto h-full shadow-inner">
 <pre class="text-xs font-mono text-slate-300 leading-loose"><code>Stock_Market_App/
-├── <span class="text-blue-300">app.py</span>              <span class="text-slate-500"># Main UI presentation layer (Streamlit)</span>
-├── <span class="text-blue-300">logic.py</span>            <span class="text-slate-500"># Business logic, time-series processing, API</span>
-├── <span class="text-blue-300">config.py</span>           <span class="text-slate-500"># Asset dictionaries (Indices, US & UCITS ETFs)</span>
-├── <span class="text-green-300">requirements.txt</span>    <span class="text-slate-500"># Project dependencies</span>
-└── <span class="text-slate-400">.gitignore</span>          <span class="text-slate-500"># Files ignored by Git</span></code></pre>
+├── <span class="text-blue-300">app.py</span>              <span class="text-slate-500"># Warstwa prezentacji UI (Streamlit)</span>
+├── <span class="text-blue-300">logic.py</span>            <span class="text-slate-500"># Logika biznesowa, szeregi czasowe, API</span>
+├── <span class="text-blue-300">config.py</span>           <span class="text-slate-500"># Słowniki aktywów (indeksy, ETF-y US i UCITS)</span>
+├── <span class="text-green-300">requirements.txt</span>    <span class="text-slate-500"># Zależności projektu</span>
+└── <span class="text-slate-400">.gitignore</span>          <span class="text-slate-500"># Pliki ignorowane przez Git</span></code></pre>
               </div>
             </div>
           </div>
 
           <!-- Tech Stack Tags -->
           <div class="pt-6 border-t border-white/10 flex flex-wrap items-center gap-3">
-            <span class="text-slate-300 text-sm font-semibold mr-2 flex items-center gap-2"><i class="fa-solid fa-layer-group text-blue-400"></i> Tech Stack:</span>
+            <span class="text-slate-300 text-sm font-semibold mr-2 flex items-center gap-2"><i class="fa-solid fa-layer-group text-blue-400"></i> Technologie:</span>
             <span class="px-3.5 py-1.5 bg-blue-500/20 border border-blue-500/30 rounded-full text-xs font-mono text-blue-100">Python 3.10+</span>
             <span class="px-3.5 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Streamlit</span>
             <span class="px-3.5 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Pandas</span>
@@ -154,7 +166,7 @@
       <!-- Projekt 1: Syntezator -->
       <article class="glass rounded-2xl shadow-xl overflow-hidden flex flex-col lg:flex-row group hover:border-blue-400/30 transition duration-300 relative mb-10">
         <div class="lg:w-2/5 relative overflow-hidden bg-slate-800 min-h-[250px] lg:min-h-[300px] flex items-center justify-center border-b lg:border-b-0 lg:border-r border-white/10">
-          <img src="images/zdjecie_2.webp" alt="Pico Dual-Core Synth" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100 z-10">
+          <img src="images/zdjecie_2.webp" alt="Syntezator Pico-DualCore-Synth" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100 z-10">
           <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent z-10"></div>
         </div>
         
@@ -162,7 +174,7 @@
           <div>
             <div class="flex justify-between items-start mb-2">
               <h3 class="font-display text-2xl font-bold text-white">Pico-DualCore-Synth</h3>
-              <a href="https://github.com/LukaszSmichurski/Pico-DualCore-Synth" target="_blank" aria-label="GitHub Repo" class="text-slate-400 hover:text-white transition-colors text-2xl bg-white/5 p-2 rounded-full hover:bg-blue-500/20">
+              <a href="https://github.com/LukaszSmichurski/Pico-DualCore-Synth" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repo" class="text-slate-400 hover:text-white transition-colors text-2xl bg-white/5 p-2 rounded-full hover:bg-blue-500/20">
                 <i class="fa-brands fa-github"></i>
               </a>
             </div>
@@ -183,7 +195,7 @@
       <!-- Projekt 2 -->
       <article class="glass rounded-2xl shadow-xl overflow-hidden flex flex-col lg:flex-row-reverse group hover:border-blue-400/30 transition duration-300 relative mb-10">
         <div class="lg:w-2/5 relative overflow-hidden bg-slate-800 min-h-[250px] lg:min-h-[300px] flex items-center justify-center border-b lg:border-b-0 lg:border-l border-white/10">
-          <img src="images/scheamt_ukladu.webp" alt="Arduino Voice Recognition" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100 z-10">
+          <img src="images/schemat_ukladu.webp" alt="Schemat układu rozpoznawania mowy na Arduino" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100 z-10">
           <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent z-10"></div>
         </div>
         
@@ -191,7 +203,7 @@
           <div>
             <div class="flex justify-between items-start mb-2">
               <h3 class="font-display text-2xl font-bold text-white">Rozpoznawanie Mowy Arduino</h3>
-              <a href="https://github.com/LukaszSmichurski/Autonomiczny-System-Rozpoznawania-Mowy-Arduino-" target="_blank" aria-label="GitHub Repo" class="text-slate-400 hover:text-white transition-colors text-2xl bg-white/5 p-2 rounded-full hover:bg-blue-500/20">
+              <a href="https://github.com/LukaszSmichurski/Autonomiczny-System-Rozpoznawania-Mowy-Arduino-" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repo" class="text-slate-400 hover:text-white transition-colors text-2xl bg-white/5 p-2 rounded-full hover:bg-blue-500/20">
                 <i class="fa-brands fa-github"></i>
               </a>
             </div>
@@ -217,7 +229,7 @@
       <!-- Projekt 3 -->
       <article class="glass rounded-2xl shadow-xl overflow-hidden flex flex-col lg:flex-row group hover:border-blue-400/30 transition duration-300 relative">
         <div class="lg:w-2/5 relative overflow-hidden bg-slate-800 min-h-[250px] lg:min-h-[300px] flex items-center justify-center border-b lg:border-b-0 lg:border-r border-white/10">
-          <img src="images/Zdjecie_1.webp" alt="OpenCV Tracking" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100 z-10">
+          <img src="images/Zdjecie_1.webp" alt="Wykrywanie i śledzenie kolorów w OpenCV" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100 z-10">
           <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent z-10"></div>
         </div>
         
@@ -225,7 +237,7 @@
           <div>
             <div class="flex justify-between items-start mb-2">
               <h3 class="font-display text-2xl font-bold text-white">Color Detection & Tracking</h3>
-              <a href="https://github.com/LukaszSmichurski/Color_detection_openCV" target="_blank" aria-label="GitHub Repo" class="text-slate-400 hover:text-white transition-colors text-2xl bg-white/5 p-2 rounded-full hover:bg-blue-500/20">
+              <a href="https://github.com/LukaszSmichurski/Color_detection_openCV" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repo" class="text-slate-400 hover:text-white transition-colors text-2xl bg-white/5 p-2 rounded-full hover:bg-blue-500/20">
                 <i class="fa-brands fa-github"></i>
               </a>
             </div>
@@ -246,17 +258,6 @@
 
     </section>
 
-    <!-- CV -->
-    <section class="glass rounded-2xl shadow-xl hover:bg-white/10 hover:border-white/25 transition duration-300 p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div>
-        <h2 class="font-display text-lg sm:text-xl font-semibold mb-1">Chcesz wiedzieć więcej?</h2>
-        <p class="text-slate-400 text-sm">Pełne CV z opisem doświadczenia i wykształcenia w formacie PDF.</p>
-      </div>
-      <a href="cv.pdf" download
-        class="shrink-0 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-lg transition-colors duration-300">
-        <i class="fa-solid fa-download"></i> Pobierz CV
-      </a>
-    </section>
 
   </main>
 
@@ -265,8 +266,8 @@
       <div class="site-footer__ornament" aria-hidden="true"><span></span></div>
       <p class="site-footer__text font-mono">Łukasz Śmichurski · Zalasewo · Politechnika Poznańska</p>
       <div class="site-footer__links">
-        <a href="https://www.linkedin.com/in/łukasz-śmichurski-4b88043a8/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin text-lg"></i></a>
-        <a href="https://github.com/LukaszSmichurski" aria-label="GitHub"><i class="fa-brands fa-github text-lg"></i></a>
+        <a href="https://www.linkedin.com/in/%C5%82ukasz-%C5%9Bmichurski-4b88043a8/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin text-lg"></i></a>
+        <a href="https://github.com/LukaszSmichurski" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github text-lg"></i></a>
         <a href="mailto:smichluk@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope text-lg"></i></a>
       </div>
     </div>

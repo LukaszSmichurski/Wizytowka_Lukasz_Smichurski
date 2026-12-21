@@ -4,7 +4,7 @@
   --accent-2: #6ea8fe;
   --muted: #98a1b3;
   --glass-alpha: 0.10;
-  --tilt-max: 12; /* degrees */
+  --tilt-max: 10; /* degrees */
 }
 
 html { scroll-behavior: smooth; }
@@ -13,15 +13,6 @@ body { font-family: 'Inter', sans-serif; background-color: var(--bg-900); color:
 .font-mono { font-family: 'JetBrains Mono', monospace; }
 
 h1,h2,h3 { color: #eaf6ff; letter-spacing: -0.02em; }
-.hero-accent { color: var(--accent); text-shadow: 0 6px 22px rgba(78,208,225,0.06); }
-
-/* shared bg-photo rules (image set per-page via inline style) */
-.bg-photo {
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  /* background-attachment: fixed; <-- usunięto, robimy to za pomocą fixed diva w HTML */
-}
 
 /* Glass / frosted panel */
 .glass {
@@ -75,21 +66,9 @@ h1,h2,h3 { color: #eaf6ff; letter-spacing: -0.02em; }
   .glass.interactive::after { opacity: 1; }
 }
 
-/* Misc UI helpers */
-.pulse-btn { animation: pulse-soft 2.5s ease-in-out infinite; }
-@keyframes pulse-soft { 0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); } 50% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } }
-
-.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-.faq-item.active .faq-chevron { transform: rotate(180deg); }
-.faq-chevron { transition: transform 0.3s ease; }
-
-#navLinks { transition: max-height 0.3s ease; }
-
 @media (prefers-reduced-motion: reduce) {
-  .pulse-btn { animation: none; }
-  html { scroll-behavior: auto; }
-  .faq-answer, .faq-chevron, #navLinks { transition: none; }
   .glass { transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
 }
 
 /* Small utility to ensure links/CTA look consistent */

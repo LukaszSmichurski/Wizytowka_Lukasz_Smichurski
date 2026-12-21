@@ -1,18 +1,22 @@
 # moja_strona
 
-Prosty statyczny serwis osobisty dla Łukasza Śmichurskiego.
+Statyczna strona osobista Łukasza Śmichurskiego — https://smichurski.pl (GitHub Pages, domena w `CNAME`).
 
-Co zawiera:
-- `index.html`, `korepetycje.html`, `portfolio.html`
-- `css/styles.css` — skonsolidowane style
-- `js/scripts.js` — wspólne skrypty (menu, FAQ, reveal, tilt, parallax)
+## Struktura
+- `index.html` — strona główna (wybór: portfolio / korepetycje)
+- `korepetycje.html` — oferta korepetycji, cennik, opinie, kontakt
+- `portfolio.html` — portfolio inżynierskie
+- `css/styles.css` — wspólne style (dodatkowo Tailwind z CDN)
+- `js/scripts.js` — wspólne skrypty (menu mobilne, animacje kafelków)
+- `images/` — zdjęcia w WebP; `og-image.jpg` (1200×630) to podgląd linku w social media
+- `robots.txt`, `sitemap.xml`, `site.webmanifest` — SEO i ikony
 
-Szybkie instrukcje
+## Obrazy
+Przed dodaniem nowego zdjęcia zmniejsz je i skompresuj, np.:
 
-1. Otwórz `index.html` lokalnie lub deploy na statycznym hostingu (Netlify, Vercel, GitHub Pages).
-2. Zamień `Sitemap` i `robots.txt` domeny `example.com` na Twoją domenę.
-3. Wymień `favicon.svg` i `favicon-192.png` na zoptymalizowane ikony dla lepszego wyglądu.
+```sh
+cwebp -q 75 -resize 1920 0 zdjecie.jpg -o images/zdjecie.webp   # tło
+cwebp -q 80 -resize 1200 0 zdjecie.jpg -o images/projekt.webp   # zdjęcie projektu
+```
 
-Sugestie:
-- Konwertuj tła do `webp` aby przyspieszyć ładowanie.
-- Dodaj prosty formularz kontaktowy (Formspree/Netlify Forms) jeśli chcesz odbierać wiadomości.
+Po zmianach treści zaktualizuj `<lastmod>` w `sitemap.xml`.

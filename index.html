@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Łukasz Śmichurski - korepetycje</title>
-<meta name="description" content="Student Automatyki i Robotyki na Politechnice Poznańskiej. Portfolio inżynierskie oraz korepetycje z matematyki.">
+<title>Łukasz Śmichurski — Korepetycje i portfolio</title>
+<meta name="description" content="Student Automatyki i Robotyki na Politechnice Poznańskiej. Portfolio inżynierskie oraz korepetycje z matematyki i fizyki w Zalasewie i online.">
+<link rel="canonical" href="https://smichurski.pl/">
 
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -16,14 +17,36 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
-<link rel="manifest" href="favicon_io/site.webmanifest">
+<link rel="manifest" href="site.webmanifest">
 
 <!-- Social meta -->
 <meta property="og:title" content="Łukasz Śmichurski — Korepetycje & Portfolio">
 <meta property="og:description" content="Korepetycje z matematyki i fizyki oraz projekty z automatyki i robotyki.">
-<meta property="og:image" content="/images/lukasz-smichurski.webp">
+<meta property="og:image" content="https://smichurski.pl/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://smichurski.pl/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Łukasz Śmichurski",
+  "url": "https://smichurski.pl/",
+  "image": "https://smichurski.pl/images/lukasz-smichurski.webp",
+  "email": "mailto:smichluk@gmail.com",
+  "jobTitle": "Student Automatyki i Robotyki",
+  "alumniOf": "III Liceum Ogólnokształcące w Poznaniu",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Politechnika Poznańska" },
+  "sameAs": [
+    "https://github.com/LukaszSmichurski",
+    "https://www.linkedin.com/in/%C5%82ukasz-%C5%9Bmichurski-4b88043a8/"
+  ]
+}
+</script>
 
 <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -31,7 +54,7 @@
 <body class="min-h-screen text-slate-100 relative overflow-x-hidden">
   
   <!-- Warstwa ze zdjęciem w tle - zablokowana i na 100% ekranu -->
-  <div class="fixed top-0 left-0 w-screen h-screen -z-50" style="background-image: url('images/1.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;"></div>
+  <div class="fixed inset-0 -z-50" style="background-image: url('images/1.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;"></div>
 
   <!-- Warstwy przyciemniające -->
   <div class="fixed inset-0 -z-10 bg-slate-900/60"></div>
@@ -42,7 +65,7 @@
     <!-- Profil -->
     <section class="flex flex-col items-center text-center mb-14 sm:mb-20">
       <div class="relative mb-6">
-        <img src="images/lukasz-smichurski.webp" alt="Zdjęcie profilowe"
+        <img src="images/lukasz-smichurski.webp" alt="Łukasz Śmichurski" width="192" height="192"
          class="w-32 h-32 sm:w-48 sm:h-48 rounded-full object-cover object-top border-2 border-white/20 shadow-2xl">
        <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-400/90 border-4 border-slate-950 flex items-center justify-center">
         <i class="fa-solid fa-bolt text-[10px] text-slate-950"></i>
@@ -109,8 +132,8 @@
       <div class="site-footer__ornament" aria-hidden="true"><span></span></div>
       <p class="site-footer__text font-mono">Łukasz Śmichurski · Zalasewo · Politechnika Poznańska</p>
       <div class="site-footer__links">
-        <a href="https://www.linkedin.com/in/łukasz-śmichurski-4b88043a8/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin text-lg"></i></a>
-        <a href="https://github.com/LukaszSmichurski" aria-label="GitHub"><i class="fa-brands fa-github text-lg"></i></a>
+        <a href="https://www.linkedin.com/in/%C5%82ukasz-%C5%9Bmichurski-4b88043a8/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin text-lg"></i></a>
+        <a href="https://github.com/LukaszSmichurski" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github text-lg"></i></a>
         <a href="mailto:smichluk@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope text-lg"></i></a>
       </div>
     </div>
