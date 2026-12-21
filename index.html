@@ -52,82 +52,144 @@
 </head>
 
 <body class="min-h-screen text-slate-100 relative overflow-x-hidden">
-  
-  <!-- Warstwa ze zdjęciem w tle - zablokowana i na 100% ekranu -->
-  <div class="fixed inset-0 -z-50" style="background-image: url('images/1.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;"></div>
 
-  <!-- Warstwy przyciemniające -->
-  <div class="fixed inset-0 -z-10 bg-slate-900/60"></div>
-  <div class="fixed inset-0 -z-10 bg-gradient-to-b from-slate-900/20 via-transparent to-slate-900/40"></div>
+  <!-- Tło: siatka jak na rysunku technicznym -->
+  <div class="blueprint-bg" aria-hidden="true"></div>
 
-  <main class="relative mx-auto max-w-5xl px-5 sm:px-8 py-14 sm:py-20 flex flex-col items-center">
+  <!-- Górny pasek -->
+  <header class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 pt-6 flex items-center justify-between">
+    <a href="index.html" class="monogram font-mono" aria-label="Strona główna">ŁŚ</a>
+    <nav class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-mono text-slate-400">
+      <a href="portfolio.html" class="hover:text-sky-300 transition-colors">Portfolio</a>
+      <a href="korepetycje.html" class="hover:text-emerald-300 transition-colors">Korepetycje</a>
+      <a href="#kontakt" class="hover:text-white transition-colors">Kontakt</a>
+    </nav>
+  </header>
 
-    <!-- Profil -->
-    <section class="flex flex-col items-center text-center mb-14 sm:mb-20">
-      <div class="relative mb-6">
-        <img src="images/lukasz-smichurski.webp" alt="Łukasz Śmichurski" width="192" height="192"
-         class="w-32 h-32 sm:w-48 sm:h-48 rounded-full object-cover object-top border-2 border-white/20 shadow-2xl">
-       <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-400/90 border-4 border-slate-950 flex items-center justify-center">
-        <i class="fa-solid fa-bolt text-[10px] text-slate-950"></i>
-        </span>
+  <main class="relative mx-auto max-w-6xl px-5 sm:px-8">
+
+    <!-- Hero -->
+    <section class="pt-14 sm:pt-24 pb-10 grid grid-cols-1 md:grid-cols-[1.35fr_1fr] gap-12 md:gap-16 items-center">
+
+      <div class="order-2 md:order-1">
+        <p class="sec-label mb-5"><span class="text-sky-300">//</span> Automatyka i Robotyka · Politechnika Poznańska</p>
+        <h1 class="font-display text-5xl sm:text-7xl font-bold tracking-tight leading-[0.95] mb-6">
+          Łukasz<br>Śmichurski
+        </h1>
+        <p class="font-display text-xl sm:text-2xl text-slate-200 leading-snug mb-5 max-w-lg">
+          Buduję układy, które <span class="text-sky-300">działają</span>.<br>
+          Uczę matematyki, która <span class="text-emerald-300">ma sens</span>.
+        </p>
+        <p class="text-slate-400 leading-relaxed max-w-lg mb-9">
+          Student 3. roku na Politechnice Poznańskiej i absolwent III LO w Poznaniu.
+          Zajmuję się systemami wbudowanymi, przetwarzaniem sygnałów i robotyką mobilną w kole naukowym RAI,
+          a od ponad pięciu lat prowadzę korepetycje z matematyki i fizyki.
+        </p>
+
+        <!-- Liczby -->
+        <dl class="grid grid-cols-3 max-w-lg border-y border-white/10 divide-x divide-white/10">
+          <div class="py-4 pr-4">
+            <dt class="sec-label !tracking-[0.15em] mb-1">Uczę od</dt>
+            <dd class="font-display text-2xl sm:text-3xl font-semibold">5+ <span class="text-base text-slate-400 font-normal">lat</span></dd>
+          </div>
+          <div class="py-4 px-4">
+            <dt class="sec-label !tracking-[0.15em] mb-1">Projekty</dt>
+            <dd class="font-display text-2xl sm:text-3xl font-semibold">4</dd>
+          </div>
+          <div class="py-4 pl-4">
+            <dt class="sec-label !tracking-[0.15em] mb-1">Koło</dt>
+            <dd class="font-display text-2xl sm:text-3xl font-semibold">RAI</dd>
+          </div>
+        </dl>
       </div>
 
-      <p class="font-mono text-xs sm:text-sm tracking-[0.3em] text-sky-300/80 uppercase mb-3">Automatyka &amp; Robotyka · PP</p>
-      <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight mb-4">Łukasz Śmichurski</h1>
-      <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
-        Jestem studentem 3. roku Automatyki i Robotyki na Politechnice Poznańskiej oraz absolwentem III LO w Poznaniu.<br class="hidden sm:block">
-        Zajmuję się programowaniem, robotyką i elektroniką, poza tym prowadzę korepetycje.
-      </p>
+      <!-- Zdjęcie w ramce jak w dokumentacji -->
+      <figure class="order-1 md:order-2 justify-self-center md:justify-self-end w-56 sm:w-72 md:w-full max-w-sm">
+        <div class="spec-frame">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <img src="images/lukasz-smichurski.webp" alt="Łukasz Śmichurski" width="600" height="1067"
+               class="w-full aspect-[4/5] object-cover object-top">
+        </div>
+        <figcaption class="mt-3 flex justify-between font-mono text-[11px] text-slate-500 tracking-wider">
+          <span>FIG. 01</span><span>Ł. ŚMICHURSKI · POZNAŃ</span>
+        </figcaption>
+      </figure>
     </section>
 
-    <!-- Nawigacja -->
-    <section class="w-full relative">
+    <!-- Sygnał jak na oscyloskopie -->
+    <div class="scope my-6 sm:my-10" aria-hidden="true">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-20 sm:h-28">
+        <path class="scope-trace" pathLength="1000" d="M0 60 H140 V26 H164 V60 H188 V26 H212 V60 H236 V26 H260 V60 H284 V26 H308 V60 H332 H372 L372 60 L375 54 L378 47 L380 42 L383 37 L386 32 L389 29 L392 27 L394 26 L397 26 L400 28 L403 30 L406 34 L408 38 L411 44 L414 49 L417 56 L420 62 L422 68 L425 74 L428 80 L431 85 L434 89 L436 92 L439 93 L442 94 L445 93 L448 92 L450 89 L453 85 L456 80 L459 74 L462 68 L464 62 L467 56 L470 49 L473 44 L476 38 L478 34 L481 30 L484 28 L487 26 L490 26 L492 27 L495 29 L498 32 L501 37 L504 42 L506 47 L509 54 L512 60 L515 66 L518 73 L520 78 L523 83 L526 88 L529 91 L532 93 L534 94 L537 94 L540 92 L543 90 L546 86 L548 82 L551 76 L554 71 L557 64 L560 58 L562 52 L565 46 L568 40 L571 35 L574 31 L576 28 L579 27 L582 26 L585 27 L588 28 L590 31 L593 35 L596 40 L599 46 L602 52 L604 58 L607 64 L610 71 L613 76 L616 82 L618 86 L621 90 L624 92 L627 94 L630 94 L632 93 L635 91 L638 88 L641 83 L644 78 L646 73 L649 66 L652 60 L655 54 L658 47 L660 42 L663 37 L666 32 L669 29 L672 27 L674 26 L677 26 L680 28 L683 31 L686 34 L688 39 L691 44 L694 50 L697 56 L700 62 L702 68 L705 73 L708 78 L711 82 L714 85 L716 87 L719 88 L722 88 L725 87 L728 86 L730 83 L733 80 L736 76 L739 71 L742 66 L744 62 L747 57 L750 52 L753 48 L756 45 L758 42 L761 40 L764 38 L767 38 L770 38 L772 39 L775 41 L778 43 L781 46 L784 49 L786 53 L789 56 L792 60 L795 63 L798 67 L800 70 L803 72 L806 74 L809 75 L812 76 L814 76 L817 75 L820 74 L823 73 L826 71 L828 69 L831 67 L834 64 L837 62 L840 59 L842 57 L845 55 L848 53 L851 52 L854 51 L856 51 L859 50 L862 51 L865 51 L868 52 L870 53 L873 54 L876 56 L879 57 L882 58 L884 60 L887 61 L890 62 L893 63 L896 63 L898 63 L901 64 L904 64 L907 63 L910 63 L912 63 L915 62 L918 62 L921 61 L924 61 L926 60 L929 60 L932 60 H1200"/>
+        <path class="scope-pulse" pathLength="1000" d="M0 60 H140 V26 H164 V60 H188 V26 H212 V60 H236 V26 H260 V60 H284 V26 H308 V60 H332 H372 L372 60 L375 54 L378 47 L380 42 L383 37 L386 32 L389 29 L392 27 L394 26 L397 26 L400 28 L403 30 L406 34 L408 38 L411 44 L414 49 L417 56 L420 62 L422 68 L425 74 L428 80 L431 85 L434 89 L436 92 L439 93 L442 94 L445 93 L448 92 L450 89 L453 85 L456 80 L459 74 L462 68 L464 62 L467 56 L470 49 L473 44 L476 38 L478 34 L481 30 L484 28 L487 26 L490 26 L492 27 L495 29 L498 32 L501 37 L504 42 L506 47 L509 54 L512 60 L515 66 L518 73 L520 78 L523 83 L526 88 L529 91 L532 93 L534 94 L537 94 L540 92 L543 90 L546 86 L548 82 L551 76 L554 71 L557 64 L560 58 L562 52 L565 46 L568 40 L571 35 L574 31 L576 28 L579 27 L582 26 L585 27 L588 28 L590 31 L593 35 L596 40 L599 46 L602 52 L604 58 L607 64 L610 71 L613 76 L616 82 L618 86 L621 90 L624 92 L627 94 L630 94 L632 93 L635 91 L638 88 L641 83 L644 78 L646 73 L649 66 L652 60 L655 54 L658 47 L660 42 L663 37 L666 32 L669 29 L672 27 L674 26 L677 26 L680 28 L683 31 L686 34 L688 39 L691 44 L694 50 L697 56 L700 62 L702 68 L705 73 L708 78 L711 82 L714 85 L716 87 L719 88 L722 88 L725 87 L728 86 L730 83 L733 80 L736 76 L739 71 L742 66 L744 62 L747 57 L750 52 L753 48 L756 45 L758 42 L761 40 L764 38 L767 38 L770 38 L772 39 L775 41 L778 43 L781 46 L784 49 L786 53 L789 56 L792 60 L795 63 L798 67 L800 70 L803 72 L806 74 L809 75 L812 76 L814 76 L817 75 L820 74 L823 73 L826 71 L828 69 L831 67 L834 64 L837 62 L840 59 L842 57 L845 55 L848 53 L851 52 L854 51 L856 51 L859 50 L862 51 L865 51 L868 52 L870 53 L873 54 L876 56 L879 57 L882 58 L884 60 L887 61 L890 62 L893 63 L896 63 L898 63 L901 64 L904 64 L907 63 L910 63 L912 63 L915 62 L918 62 L921 61 L924 61 L926 60 L929 60 L932 60 H1200"/>
+      </svg>
+      <div class="flex justify-between font-mono text-[10px] sm:text-[11px] text-slate-500 tracking-wider mt-2">
+        <span>CH1 · 2 V/div</span><span>sygnał → wiedza</span><span>500 µs/div</span>
+      </div>
+    </div>
+
+    <!-- Wybór ścieżki -->
+    <section class="pb-20 sm:pb-28">
+      <p class="sec-label mb-8"><span class="text-slate-300">01</span> / Wybierz ścieżkę</p>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 relative">
 
         <!-- Portfolio -->
         <a href="portfolio.html"
-           class="group glass rounded-2xl shadow-xl hover:bg-white/10 hover:border-blue-400/30 hover:-translate-y-1 transition-all duration-300 p-8 sm:p-10 flex flex-col items-start">
-          <div class="w-14 h-14 rounded-xl bg-blue-500/10 border border-blue-400/20 flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors duration-300">
-            <i class="fa-solid fa-robot text-2xl text-blue-300"></i>
+           class="group glass rounded-2xl p-8 sm:p-10 flex flex-col items-start hover:border-sky-400/40">
+          <div class="flex w-full items-start justify-between mb-8">
+            <div class="w-14 h-14 rounded-xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-center">
+              <i class="fa-solid fa-microchip text-2xl text-sky-300"></i>
+            </div>
+            <span class="font-mono text-xs text-slate-500">A</span>
           </div>
-          <p class="font-mono text-xs text-blue-300/80 uppercase tracking-widest mb-2">Dla rekruterów</p>
-          <h2 class="font-display text-2xl sm:text-3xl font-semibold mb-3">Moje Projekty</h2>
+          <p class="sec-label !text-sky-300/80 mb-2">Dla rekruterów</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold mb-3">Portfolio inżynierskie</h2>
           <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
-            Portfolio inżynierskie — projekty z elektroniki, robotyki i programowania. C++, Python, openCV, Arduino.
+            Syntezator na RP2040, rozpoznawanie mowy na Arduino, wizja komputerowa i aplikacja do analizy rynku.
           </p>
-          <span class="mt-auto inline-flex items-center gap-2 text-blue-300 font-medium text-sm group-hover:gap-3 transition-all duration-300">
-            Zobacz portfolio <i class="fa-solid fa-arrow-right text-xs"></i>
+          <div class="flex flex-wrap gap-2 mb-8">
+            <span class="chip">C++</span><span class="chip">Python</span><span class="chip">RP2040</span><span class="chip">OpenCV</span>
+          </div>
+          <span class="mt-auto inline-flex items-center gap-2 text-sky-300 font-medium text-sm group-hover:gap-3 transition-all duration-300">
+            Zobacz projekty <i class="fa-solid fa-arrow-right text-xs"></i>
           </span>
         </a>
 
         <!-- Korepetycje -->
         <a href="korepetycje.html"
-           class="group glass rounded-2xl shadow-xl hover:bg-white/10 hover:border-emerald-400/30 hover:-translate-y-1 transition-all duration-300 p-8 sm:p-10 flex flex-col items-start">
-          <div class="w-14 h-14 rounded-xl bg-emerald-500/10 border border-emerald-400/20 flex items-center justify-center mb-6 group-hover:bg-emerald-500/20 transition-colors duration-300">
-            <i class="fa-solid fa-square-root-variable text-2xl text-emerald-300"></i>
+           class="group glass rounded-2xl p-8 sm:p-10 flex flex-col items-start hover:border-emerald-400/40">
+          <div class="flex w-full items-start justify-between mb-8">
+            <div class="w-14 h-14 rounded-xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center">
+              <i class="fa-solid fa-square-root-variable text-2xl text-emerald-300"></i>
+            </div>
+            <span class="font-mono text-xs text-slate-500">B</span>
           </div>
-          <p class="font-mono text-xs text-emerald-300/80 uppercase tracking-widest mb-2">Dla uczniów i rodziców</p>
+          <p class="sec-label !text-emerald-300/80 mb-2">Dla uczniów i rodziców</p>
           <h2 class="font-display text-2xl sm:text-3xl font-semibold mb-3">Korepetycje</h2>
           <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
             Matematyka i fizyka — od podstawówki po maturę. Jasne tłumaczenie na praktycznych przykładach.
           </p>
+          <div class="flex flex-wrap gap-2 mb-8">
+            <span class="chip">100 zł / h</span><span class="chip">Online</span><span class="chip">Zalasewo</span>
+          </div>
           <span class="mt-auto inline-flex items-center gap-2 text-emerald-300 font-medium text-sm group-hover:gap-3 transition-all duration-300">
             Sprawdź ofertę <i class="fa-solid fa-arrow-right text-xs"></i>
           </span>
         </a>
 
-        <!-- Łącznik symbolizujący "most" między inżynierią a nauczaniem (tylko desktop) -->
-        <svg class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" width="80" height="40" viewBox="0 0 80 40">
+        <!-- Ścieżka łącząca (tylko desktop) -->
+        <svg class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" width="80" height="40" viewBox="0 0 80 40" aria-hidden="true">
           <line x1="0" y1="20" x2="80" y2="20" stroke="rgb(255 255 255 / 0.25)" stroke-width="2" class="trace-line"/>
-          <circle cx="0" cy="20" r="4" fill="#60a5fa" class="node-dot"/>
-          <circle cx="80" cy="20" r="4" fill="#34d399" class="node-dot"/>
+          <circle cx="0" cy="20" r="4" fill="#7dd3fc"/>
+          <circle cx="80" cy="20" r="4" fill="#6ee7b7"/>
         </svg>
       </div>
     </section>
 
   </main>
-  
-  <footer class="site-footer mt-16 sm:mt-24">
+
+  <footer id="kontakt" class="site-footer">
     <div class="site-footer__inner">
       <div class="site-footer__ornament" aria-hidden="true"><span></span></div>
       <p class="site-footer__text font-mono">Łukasz Śmichurski · Zalasewo · Politechnika Poznańska</p>

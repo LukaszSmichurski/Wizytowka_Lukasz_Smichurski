@@ -63,7 +63,7 @@ h1,h2,h3 { color: #eaf6ff; letter-spacing: -0.02em; }
   .glass:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 22px 60px rgba(2,6,23,0.62); border-color: rgba(255,255,255,0.22); }
   .glass:hover .w-11, .glass:hover .w-12, .glass:hover .w-14 { transform: translateY(-2px) scale(1.08); }
   .glass:hover i { transform: rotate(-6deg) scale(1.06); transition: transform 220ms var(--tile-ease); }
-  .glass.interactive::after { opacity: 1; }
+  .glass.interactive:hover::after { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -151,4 +151,128 @@ nav.glass:hover {
   transform: none;
   box-shadow: 0 8px 30px rgba(2,6,23,0.5); 
   border-color: rgba(110,168,254,0.12); 
+}
+/* ===== Blueprint identity ===== */
+
+/* Tło: siatka drobna (24px) + główna (120px) + delikatne poświaty */
+.blueprint-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -50;
+  pointer-events: none;
+  background-color: var(--bg-900);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 15% 0%, rgba(56,189,248,0.10), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 95% 100%, rgba(52,211,153,0.08), transparent 70%),
+    linear-gradient(rgba(125,211,252,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125,211,252,0.07) 1px, transparent 1px),
+    linear-gradient(rgba(125,211,252,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125,211,252,0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: 0 0, 0 0, -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+}
+/* wygaszenie siatki ku dołowi ekranu */
+.blueprint-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(11,18,32,0.55) 100%);
+}
+
+/* Etykiety sekcji w stylu dokumentacji */
+.sec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #8b97ab;
+}
+
+/* Monogram w pasku */
+.monogram {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgba(125,211,252,0.35);
+  border-radius: 0.5rem;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: #e0f2fe;
+  background: rgba(14,165,233,0.06);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.monogram:hover { border-color: rgba(125,211,252,0.7); background: rgba(14,165,233,0.12); }
+
+/* Etykiety technologii */
+.chip {
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+/* Zdjęcie w ramce z narożnikami (jak kadr / rysunek techniczny) */
+.spec-frame {
+  position: relative;
+  padding: 10px;
+  border: 1px solid rgba(125,211,252,0.15);
+  background: rgba(11,18,32,0.6);
+}
+.spec-frame img { filter: saturate(0.9) contrast(1.03); }
+.spec-frame .corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: #7dd3fc;
+  border-style: solid;
+  border-width: 0;
+}
+.spec-frame .tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+.spec-frame .tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+.spec-frame .bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+.spec-frame .br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* Oscyloskop: rysowanie przebiegu + biegnący impuls */
+.scope {
+  border-top: 1px dashed rgba(125,211,252,0.18);
+  border-bottom: 1px dashed rgba(125,211,252,0.18);
+  padding: 0.75rem 0;
+}
+.scope svg { overflow: visible; }
+.scope-trace,
+.scope-pulse {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.scope-trace {
+  stroke: rgba(125,211,252,0.45);
+  stroke-width: 1.5;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: scope-draw 2.4s cubic-bezier(.4,0,.2,1) 0.3s forwards;
+}
+.scope-pulse {
+  stroke: #6ee7b7;
+  stroke-width: 2.5;
+  stroke-dasharray: 40 960;
+  stroke-dashoffset: 1000;
+  filter: drop-shadow(0 0 6px rgba(110,231,183,0.8));
+  opacity: 0;
+  animation: scope-pulse 4s linear 2.7s infinite;
+}
+@keyframes scope-draw { to { stroke-dashoffset: 0; } }
+@keyframes scope-pulse {
+  0%   { stroke-dashoffset: 1000; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scope-trace { animation: none; stroke-dashoffset: 0; }
+  .scope-pulse { display: none; }
 }
