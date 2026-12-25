@@ -75,35 +75,6 @@
           <a class="btn btn--cichy" href="#kontakt">Napisz do mnie</a>
         </div>
       </div>
-
-      <section id="instrument" aria-labelledby="instrument-tytul">
-        <div class="instrument__lewo">
-          <h2 id="instrument-tytul">Zagraj na moim syntezatorze</h2>
-          <canvas id="oled" class="oled" width="128" height="64" role="img" aria-label="Ekran syntezatora z nazwą fali, nutą i oscyloskopem"></canvas>
-          <label class="suwak">Potencjometr: <output id="pot-opis">Strojenie 0 Hz</output>
-            <input type="range" id="potencjometr" min="0" max="100" value="50"></label>
-          <button type="button" class="btn" id="zagraj"><i class="fa-solid fa-play" aria-hidden="true"></i> Zagraj przykład</button>
-        </div>
-        <div class="klawiatura" role="group" aria-label="Klawiatura 4 na 4">
-            <button type="button" data-klawisz="1"><b>1</b> <small>C</small></button>
-            <button type="button" data-klawisz="2"><b>2</b> <small>C#</small></button>
-            <button type="button" data-klawisz="3"><b>3</b> <small>D</small></button>
-            <button type="button" data-klawisz="A"><b>A</b> <small>D#</small></button>
-            <button type="button" data-klawisz="4"><b>4</b> <small>E</small></button>
-            <button type="button" data-klawisz="5"><b>5</b> <small>F</small></button>
-            <button type="button" data-klawisz="6"><b>6</b> <small>F#</small></button>
-            <button type="button" data-klawisz="B"><b>B</b> <small>G</small></button>
-            <button type="button" data-klawisz="7"><b>7</b> <small>G#</small></button>
-            <button type="button" data-klawisz="8"><b>8</b> <small>A</small></button>
-            <button type="button" data-klawisz="9"><b>9</b> <small>A#</small></button>
-            <button type="button" data-klawisz="C"><b>C</b> <small>H</small></button>
-            <button type="button" data-klawisz="*" title="Zmień kształt fali" class="funkcja"><b>*</b> <small>fala</small></button>
-            <button type="button" data-klawisz="0" title="Przełącz funkcję potencjometru" class="funkcja"><b>0</b> <small>pokrętło</small></button>
-            <button type="button" data-klawisz="#" title="Oktawa w dół" class="funkcja"><b>#</b> <small>okt. −</small></button>
-            <button type="button" data-klawisz="D" title="Oktawa w górę" class="funkcja"><b>D</b> <small>okt. +</small></button>
-        </div>
-        <p id="instrument-info">Ten sam układ klawiszy i kod dźwięku co w urządzeniu na RP2040, przeniesione do przeglądarki.</p>
-      </section>
     </header>
 
     <section id="projekty" class="sekcja" aria-labelledby="projekty-tytul">
@@ -139,21 +110,51 @@
           <p class="uwaga">Dane na tym wykresie są przykładowe. Prawdziwe notowania pobiera aplikacja.</p>
         </div>
       </article>
-      <article class="projekt " aria-labelledby="syntezator">
+      <article class="projekt projekt--synth" aria-labelledby="syntezator">
         <div class="projekt__opis">
           <h3 id="syntezator"><a href="projekty/syntezator/">Pico-DualCore-Synth</a></h3>
           <p class="typ">Syntezator sprzętowy i DSP</p>
           <p>Cyfrowy syntezator czasu rzeczywistego na mikrokontrolerze RP2040. Jeden rdzeń generuje dźwięk 16 bit / 44,1 kHz przez I2S, drugi obsługuje klawiaturę, potencjometr i oscyloskop na ekranie OLED. Dzięki temu dźwięk nie przerywa się nawet podczas rysowania interfejsu.</p>
           <p class="tech">C++ · RP2040 · I2S · ADSR · OLED</p>
           <div class="akcje">
-            <a class="btn" href="#instrument" data-do-instrumentu>Zagraj na nim</a>
             <a class="btn btn--cichy" href="projekty/syntezator/">Szczegóły projektu</a>
             <a class="ikona" href="https://github.com/LukaszSmichurski/Pico-DualCore-Synth" target="_blank" rel="noopener noreferrer" aria-label="Kod projektu Pico-DualCore-Synth na GitHubie"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
           </div>
         </div>
         <div class="projekt__demo">
-          <figure class="zdjecie"><img src="images/projekty/syntezator-1.webp" width="1400" height="1050" loading="lazy" alt="Prototyp syntezatora na płytce stykowej: RP2040, przetwornik DAC, ekran OLED i potencjometr">
-            <figcaption>Oryginał na płytce stykowej. Kopia, na której możesz zagrać, jest na górze strony.</figcaption></figure>
+          <figure class="zdjecie">
+            <img src="images/projekty/syntezator-1.webp" width="1400" height="1050" loading="lazy" alt="Prototyp syntezatora na płytce stykowej: RP2040, przetwornik DAC, ekran OLED i potencjometr">
+            <canvas id="fala-synth" aria-hidden="true"></canvas>
+            <figcaption>Oryginał na płytce stykowej</figcaption>
+          </figure>
+          <div id="instrument" role="group" aria-labelledby="instrument-tytul">
+            <div class="instrument__lewo">
+              <h4 id="instrument-tytul">Zagraj na kopii w przeglądarce</h4>
+              <canvas id="oled" class="oled" width="128" height="64" role="img" aria-label="Ekran syntezatora z nazwą fali, nutą i oscyloskopem"></canvas>
+              <label class="suwak">Potencjometr: <output id="pot-opis">Strojenie 0 Hz</output>
+                <input type="range" id="potencjometr" min="0" max="100" value="50"></label>
+              <button type="button" class="btn" id="zagraj"><i class="fa-solid fa-play" aria-hidden="true"></i> Zagraj przykład</button>
+            </div>
+            <div class="klawiatura" role="group" aria-label="Klawiatura 4 na 4">
+                <button type="button" data-klawisz="1"><b>1</b> <small>C</small></button>
+                <button type="button" data-klawisz="2"><b>2</b> <small>C#</small></button>
+                <button type="button" data-klawisz="3"><b>3</b> <small>D</small></button>
+                <button type="button" data-klawisz="A"><b>A</b> <small>D#</small></button>
+                <button type="button" data-klawisz="4"><b>4</b> <small>E</small></button>
+                <button type="button" data-klawisz="5"><b>5</b> <small>F</small></button>
+                <button type="button" data-klawisz="6"><b>6</b> <small>F#</small></button>
+                <button type="button" data-klawisz="B"><b>B</b> <small>G</small></button>
+                <button type="button" data-klawisz="7"><b>7</b> <small>G#</small></button>
+                <button type="button" data-klawisz="8"><b>8</b> <small>A</small></button>
+                <button type="button" data-klawisz="9"><b>9</b> <small>A#</small></button>
+                <button type="button" data-klawisz="C"><b>C</b> <small>H</small></button>
+                <button type="button" data-klawisz="*" title="Zmień kształt fali" class="funkcja"><b>*</b> <small>fala</small></button>
+                <button type="button" data-klawisz="0" title="Przełącz funkcję potencjometru" class="funkcja"><b>0</b> <small>pokrętło</small></button>
+                <button type="button" data-klawisz="#" title="Oktawa w dół" class="funkcja"><b>#</b> <small>okt. −</small></button>
+                <button type="button" data-klawisz="D" title="Oktawa w górę" class="funkcja"><b>D</b> <small>okt. +</small></button>
+            </div>
+            <p id="instrument-info">Ten sam układ klawiszy i kod dźwięku co w urządzeniu na RP2040, przeniesione do przeglądarki.</p>
+          </div>
         </div>
       </article>
       <article class="projekt " aria-labelledby="rozpoznawanie-mowy">

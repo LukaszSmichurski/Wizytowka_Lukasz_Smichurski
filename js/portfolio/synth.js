@@ -148,7 +148,6 @@
       zegar = setTimeout(() => { pusc(k); zegar = setTimeout(krok, 50); }, i === nuty.length ? 650 : 150);
     })();
   });
-  document.querySelectorAll('[data-do-instrumentu]').forEach((a) => a.addEventListener('click', () => { przyciski[1].focus({ preventScroll: true }); }));
 
   P.gdyWidac(root, () => {
     const c = ekran;
@@ -166,6 +165,21 @@
       const a = py === null ? y : Math.min(py, y), b = py === null ? y : Math.max(py, y);
       c.fillRect(x, a, 1, b - a + 1); py = y;
     }
+  });
+
+  // Ta sama fala narysowana na zdjęciu oryginału, widoczna tylko podczas grania
+  const fala = document.getElementById('fala-synth');
+  P.gdyWidac(fala, () => {
+    const { ctx, w, h } = P.ostro(fala), g = P.glosnosc;
+    ctx.clearRect(0, 0, w, h);
+    if (g < 0.01) return;
+    const moc = Math.min(1, g * 2.5);
+    ctx.fillStyle = `rgba(6,13,24,${0.55 * moc})`; ctx.fillRect(0, 0, w, h);
+    ctx.lineJoin = 'round'; ctx.strokeStyle = '#b2f0ff';
+    ctx.beginPath();
+    for (let i = 0; i < 128; i++) ctx.lineTo(i / 127 * w, h * 0.48 - P.scope[i] * h * 0.26);
+    for (const [gr, al] of [[14, 0.14], [6, 0.3], [2.5, 1]]) { ctx.lineWidth = gr; ctx.globalAlpha = al * moc; ctx.stroke(); }
+    ctx.globalAlpha = 1;
   });
   opiszPokretlo();
 })(window.Portfolio);

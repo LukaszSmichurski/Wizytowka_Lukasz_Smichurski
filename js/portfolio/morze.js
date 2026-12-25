@@ -4,20 +4,31 @@
   if (!morze || !hero) return;
   const W = 1200, H = 1600, HORYZONT = 766; // układ współrzędnych zdjęcia
 
-  const instrument = document.getElementById('instrument'), tekst = hero.querySelector('.start__tekst > p');
+  const tekst = hero.querySelector('.start__tekst > p'), akcje = hero.querySelector('.akcje');
   const miejsce = { y: 400, x: 0, luz: 60 };
   function zmierz() {
-    const obok = innerWidth >= 1100, gora = instrument.getBoundingClientRect().top + scrollY;
-    miejsce.luz = obok ? 74 : 56;
-    miejsce.y = gora - miejsce.luz;
-    miejsce.x = obok ? tekst.getBoundingClientRect().right + 14 : 0;   // linia nie wchodzi na tekst
+    const obok = innerWidth >= 1100;
+    miejsce.luz = obok ? 100 : 58;
+    miejsce.y = obok ? morze.clientHeight * 0.56 : akcje.getBoundingClientRect().bottom + scrollY + 92;
+    const r = document.createRange(); r.selectNodeContents(hero.querySelector('h1'));
+    miejsce.x = obok ? Math.max(tekst.getBoundingClientRect().right, r.getBoundingClientRect().right) + 14 : 0;   // linia nie wchodzi na tekst
   }
   zmierz();
 
+  // Kursor (lub palec) podnosi falę; bez niego fala sama wędruje wzdłuż horyzontu
+  const kursor = { x: 0.5, moc: 0, cel: 0, ruch: -1e9 };
+  hero.addEventListener('pointermove', (e) => { kursor.px = e.clientX; kursor.ruch = performance.now(); });
+  const ksztalt = [
+    (f) => Math.sin(f * 6.2832),
+    (f) => Math.max(-1, Math.min(1, Math.sin(f * 6.2832) * 6)),   // kwadratowa
+    (f) => { const z = f % 1; return z < 0.92 ? z / 0.46 - 1 : 1 - (z - 0.92) / 0.04; }, // piłokształtna
+    (f) => 1 - 4 * Math.abs((f % 1) - 0.5),                        // trójkątna
+  ];
+
   function kadr() {
     const w = innerWidth, h = morze.clientHeight;
-    // Horyzont wypada tuż nad instrumentem, a skala jest najmniejszą, przy której zdjęcie wypełnia ekran
-    const y = Math.min(h * 0.62, Math.max(h * 0.3, miejsce.y));
+    // Horyzont wypada obok tekstu albo pod przyciskami, a skala jest najmniejszą, przy której zdjęcie wypełnia ekran
+    const y = Math.min(h * 0.74, Math.max(h * 0.3, miejsce.y));
     const s = Math.max(w / W, y / HORYZONT, (h - y) / (H - HORYZONT)), oy = y - HORYZONT * s;
     const ox = w < 1000 ? Math.min(0, Math.max(w - W * s, w * 0.5 - 560 * s)) : Math.min(0, Math.max(w - W * s, (w - W * s) / 2));
     return { w, h, s, ox, oy };
@@ -68,7 +79,7 @@
     gl_FragColor=vec4(kol,1.);
   }`;
 
-  let gl, U = {}, gotowe = false;
+  let gl = null, U = {}, gotowe = false;
   function start(foto) {
     gl = morze.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
     if (!gl) return;
@@ -98,7 +109,7 @@
     if (morze.width !== w || morze.height !== h) { morze.width = w; morze.height = h; }
     gl.viewport(0, 0, w, h);
     gl.uniform2f(U.ekran, w, h); gl.uniform2f(U.przes, k.ox * d, k.oy * d);
-    gl.uniform1f(U.skala, k.s * d); gl.uniform1f(U.t, t / 1000 % 3600); gl.uniform1f(U.sila, P.glosnosc || 0);
+    gl.uniform1f(U.skala, k.s * d); gl.uniform1f(U.t, t / 1000 % 3600); gl.uniform1f(U.sila, kursor.moc * 0.6);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
@@ -106,16 +117,19 @@
   function rysujSlad(t) {
     const { ctx, w, h } = P.ostro(slad), k = kadr();
     ctx.clearRect(0, 0, w, h);
-    const y0 = HORYZONT * k.s + k.oy, x0 = Math.max(0, 394 * k.s + k.ox, miejsce.x), x1 = w;
-    const gl = P.glosnosc || 0, A = Math.min(miejsce.luz * 1.55, 110 * k.s), sc = P.scope || [], N = 180;
+    const y0 = HORYZONT * k.s + k.oy, x0 = Math.max(0, 394 * k.s + k.ox, miejsce.x), x1 = w, N = 320;
+    const swiezy = t - kursor.ruch < 1600 && kursor.px > x0;
+    const cel = swiezy ? (kursor.px - x0) / (x1 - x0) : 0.42 + Math.sin(t / 2600) * 0.24;
+    kursor.x += (cel - kursor.x) * 0.07; kursor.moc += ((swiezy ? 1 : 0.5) - kursor.moc) * 0.05;
+    const gl = P.malyRuch ? 0.5 : kursor.moc, A = miejsce.luz * gl;
+    const et = t / 3200, nr = Math.floor(et), mix = Math.min(1, Math.max(0, (et - nr - 0.7) / 0.3));
+    const f1 = ksztalt[nr % 4], f2 = ksztalt[(nr + 1) % 4], fali = Math.max(3, (x1 - x0) / 95);
     const pkt = [];
     for (let i = 0; i <= N; i++) {
-      const u = i / N, okno = Math.min(1, u * 9) * Math.min(1, (1 - u) * 4);
-      const j = u * 126, a = sc[j | 0] || 0, b = sc[(j | 0) + 1] || 0;
-      const spokoj = P.malyRuch ? 0 : Math.sin(u * 26 - t / 620) * Math.sin(u * 7 + t / 1500) * 3.2;
-      pkt.push([x0 + (x1 - x0) * u, y0 - (a + (b - a) * (j % 1)) * A * okno - spokoj * okno * (1 - gl)]);
+      const u = i / N, okno = Math.min(1, u * 9) * Math.min(1, (1 - u) * 4), d = (u - kursor.x) / 0.17;
+      const f = u * fali - t / 900 + 1e4, v = f1(f) * (1 - mix) + f2(f) * mix;
+      pkt.push([x0 + (x1 - x0) * u, y0 - (v * A * Math.exp(-d * d) + Math.sin(u * 26 - t / 620) * 2.5) * okno]);
     }
-    // cliff: nic nie wychodzi poza lewą skałę
     const g = ctx.createLinearGradient(x0, 0, x1, 0);
     g.addColorStop(0, 'rgba(178,240,255,0)'); g.addColorStop(0.03, 'rgba(178,240,255,1)'); g.addColorStop(0.75, 'rgba(178,240,255,.85)'); g.addColorStop(1, 'rgba(178,240,255,0)');
     const linia = (odbicie) => { ctx.beginPath(); pkt.forEach(([x, y]) => ctx.lineTo(x, odbicie ? y0 + (y0 - y) * 0.45 + 10 : y)); };

@@ -46,12 +46,12 @@
 .ikona { width: 46px; height: 46px; display: grid; place-items: center; font-size: 1.4rem; border-radius: 12px; } .ikona:hover { background: rgb(255 255 255 / 0.12); }
 
 /* --- Pierwszy ekran --- */
-#start { max-width: 1240px; min-height: calc(100svh - 61px); margin: auto; padding: clamp(28px, 7vh, 80px) 24px 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; }
-#start h1 { font-size: clamp(2.7rem, 6.6vw, 5.6rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.035em; max-width: 7em; color: #fff; }
+#start { max-width: 1240px; min-height: calc(100svh - 61px); margin: auto; padding: clamp(28px, 7vh, 80px) 24px 32px; display: flex; align-items: center; }
+#start h1 { font-size: clamp(2.7rem, 7.2vw, 6.4rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.035em; max-width: 7em; color: #fff; }
 .start__tekst > p { max-width: 27em; margin: 26px 0 28px; font-size: 1.15rem; color: var(--tekst); }
-#instrument { align-self: end; display: grid; grid-template-columns: 256px 248px; gap: 14px 22px; padding: 22px; border-radius: 22px; background: rgb(11 22 38 / 0.74); border: 1px solid var(--linia); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); scroll-margin-top: 80px; }
+#instrument { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 24px; padding: 30px; align-content: center; }
 .instrument__lewo { display: grid; gap: 12px; align-content: space-between; }
-#instrument h2 { font-size: 1.12rem; font-weight: 600; }
+#instrument h4 { font-size: 1.12rem; font-weight: 600; }
 #instrument-info { grid-column: 1 / -1; font-size: 0.86rem; line-height: 1.5; color: var(--cichy); }
 .oled { width: 256px; height: 128px; image-rendering: pixelated; border-radius: 6px; background: #04080c; box-shadow: 0 0 0 6px #04080c, 0 0 0 7px rgb(255 255 255 / 0.18); }
 #instrument .oled { margin: 6px 0; width: calc(100% - 12px); height: auto; justify-self: center; }
@@ -94,7 +94,11 @@
 #wykres-dymek b, #wykres-dymek span { display: block; } #wykres-dymek em { float: right; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* syntezator: zdjęcie na całą kolumnę */
-.projekt__demo:has(.zdjecie) { padding: 0; } .zdjecie { position: relative; height: 100%; } .zdjecie img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
+.projekt--synth { grid-template-columns: minmax(0, 1fr); }
+.projekt--synth .projekt__opis > p:not(.typ, .tech) { max-width: 72ch; }
+.projekt--synth .projekt__demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding: 0; border-left: 0; border-top: 1px solid var(--linia); }
+#fala-synth { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zdjecie { position: relative; height: 100%; } .zdjecie img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
 .zdjecie figcaption { position: absolute; inset: auto 0 0; padding: 50px 28px 20px; font-size: 0.92rem; background: linear-gradient(transparent, rgb(6 13 24 / 0.92) 55%); }
 
 /* mowa */
@@ -124,9 +128,12 @@
 #kontakt { padding-top: 72px; padding-bottom: 88px; text-align: center; } #kontakt p { margin: 14px 0 26px; font-size: 1.1rem; } #kontakt .akcje { justify-content: center; }
 #film { width: min(860px, 94vw); padding: 14px; border: 1px solid var(--linia); border-radius: 18px; background: #0b1626; color: inherit; } #film::backdrop { background: rgb(4 8 14 / 0.8); } #film form { text-align: right; margin-bottom: 10px; } #film video { display: block; width: 100%; height: auto; border-radius: 10px; background: #000; }
 
+@media (min-width: 1100px) { #start h1 { max-width: 5.9em; font-size: clamp(2.7rem, min(7.2vw, 13vh), 6.4rem); } }
+
 /* --- Mniejsze ekrany --- */
 @media (max-width: 1099px) {
-  #start { grid-template-columns: minmax(0, 1fr); row-gap: 128px; } #instrument { justify-self: start; }
+  #start { align-items: flex-start; padding-bottom: 190px; }
+  .projekt--synth .projekt__demo { grid-template-columns: minmax(0, 1fr); }
   .projekt { grid-template-columns: minmax(0, 1fr); } .projekt__demo { border-left: 0; border-top: 1px solid var(--linia); }
 }
 @media (max-width: 999px) { .tlo { background-image: url(../images/6-1080.webp); } }
@@ -135,7 +142,7 @@
   .portfolio { font-size: 1rem; }
   .cien { background: linear-gradient(180deg, rgb(8 16 30 / 0.72), rgb(8 16 30 / 0.5) 45%, rgb(8 16 30 / 0.55)); }
   #start, .sekcja { padding-left: 18px; padding-right: 18px; } .gora__srodek { padding: 0 18px; }
-  #instrument { grid-template-columns: minmax(0, 1fr); width: 100%; padding: 18px; }
+  #instrument { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; } .zdjecie img { min-height: 260px; }
   .projekt__opis { padding: 28px 20px; } .projekt__demo { padding: 20px; } #wykres { height: 250px; }
   .panel { margin-left: 12px; margin-right: 12px; padding: 30px 20px; }
   .mowa-gora { grid-template-columns: minmax(0, 1fr); gap: 12px; } .mapy { grid-template-columns: auto 1fr; } .mapy figure:last-child { grid-column: 2; }
