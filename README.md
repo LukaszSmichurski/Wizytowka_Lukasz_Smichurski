@@ -6,6 +6,8 @@ Statyczna strona osobista Łukasza Śmichurskiego — https://smichurski.pl (Git
 - `index.html` — strona główna (wybór: portfolio / korepetycje)
 - `korepetycje.html` — oferta korepetycji, cennik, opinie, kontakt
 - `portfolio.html` — portfolio inżynierskie
+  - `css/portfolio.css` — style tylko tej strony (bez Tailwinda)
+  - `js/portfolio/` — interaktywne elementy: `synth.js` (syntezator), `morze.js` (ruchome tło i fala), `wykres.js`, `mowa.js` + `wzorce.js`, `kolory.js`
 - `projekty/<nazwa>/` — podstrony projektów (studia przypadku), generowane skryptem `tools/generuj_projekty.py` z szablonu `tools/szablon_projektu.html`
 - `videos/` — nagrania działania projektów
 - `css/styles.css` — wspólne style (dodatkowo Tailwind z CDN)

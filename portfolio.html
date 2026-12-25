@@ -7,7 +7,6 @@
 <meta name="description" content="Portfolio inżynierskie Łukasza Śmichurskiego: syntezator na RP2040, rozpoznawanie mowy na Arduino, wizja komputerowa i aplikacja do analizy rynku. C/C++, Python, PLC, ROS.">
 <link rel="canonical" href="https://smichurski.pl/portfolio.html">
 
-<script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -31,289 +30,244 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/portfolio.css">
 </head>
 
-<body class="min-h-screen text-slate-100 relative overflow-x-hidden">
+<body class="portfolio">
+  <a class="do-tresci" href="#projekty">Przejdź do projektów</a>
 
-  <!-- Zdjęcie w tle -->
-  <div class="fixed inset-0 -z-50" style="background-image: url('images/6.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;"></div>
-  <div class="fixed inset-0 -z-10 bg-slate-900/60"></div>
-  <div class="fixed inset-0 -z-10 bg-gradient-to-b from-slate-900/20 via-transparent to-slate-900/40"></div>
+  <!-- Zdjęcie w tle: CSS, a na nim ta sama fotografia z ruchomą wodą (WebGL) -->
+  <div class="tlo" aria-hidden="true">
+    <canvas id="morze"></canvas>
+    <div class="cien"></div>
+    <canvas id="slad"></canvas>
+    <div id="zaslona"></div>
+  </div>
 
-  <!-- Nawigacja -->
-  <nav class="sticky top-0 z-50 w-full glass border-x-0 border-t-0 px-0 py-4">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2.5 font-display font-semibold text-white hover:text-blue-300 transition-colors duration-300">
-        <i class="fa-solid fa-arrow-left text-sm text-blue-300"></i>
-        <span class="hidden sm:inline">Łukasz Śmichurski</span>
-        <span class="sm:hidden">Powrót</span>
-      </a>
-
-      <ul class="hidden md:flex items-center gap-7 text-sm text-slate-300 font-medium">
-        <li><a href="#o-mnie" class="hover:text-blue-300 transition-colors duration-300">O mnie</a></li>
-        <li><a href="#projekty" class="hover:text-blue-300 transition-colors duration-300">Projekty</a></li>
-        <li><a href="#doswiadczenie" class="hover:text-blue-300 transition-colors duration-300">Doświadczenie</a></li>
-        <li><a href="#umiejetnosci" class="hover:text-blue-300 transition-colors duration-300">Umiejętności</a></li>
-        <li><a href="#kontakt" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition-colors duration-300">Kontakt</a></li>
+  <nav class="gora" aria-label="Główna">
+    <div class="gora__srodek">
+      <a href="index.html" class="powrot"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Łukasz Śmichurski</a>
+      <ul class="gora__linki">
+        <li><a href="#projekty">Projekty</a></li>
+        <li><a href="#doswiadczenie">Doświadczenie</a></li>
+        <li><a href="#umiejetnosci">Umiejętności</a></li>
+        <li><a href="#o-mnie">O mnie</a></li>
+        <li><a href="#kontakt" class="btn btn--maly">Kontakt</a></li>
       </ul>
-
-      <button id="hamburger" class="md:hidden text-xl text-slate-200" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
-        <i class="fa-solid fa-bars"></i>
-      </button>
+      <button id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
     </div>
-
-    <!-- Mobilne menu -->
-    <ul id="mobileNav" class="hidden md:hidden flex-col gap-1 mt-4 pb-1 px-5 text-sm text-slate-300 font-medium w-full">
-      <li><a href="#o-mnie" class="block py-2.5 hover:text-blue-300">O mnie</a></li>
-      <li><a href="#projekty" class="block py-2.5 hover:text-blue-300">Projekty</a></li>
-      <li><a href="#doswiadczenie" class="block py-2.5 hover:text-blue-300">Doświadczenie</a></li>
-      <li><a href="#umiejetnosci" class="block py-2.5 hover:text-blue-300">Umiejętności</a></li>
-      <li><a href="#kontakt" class="block py-2.5 text-blue-300">Kontakt</a></li>
+    <ul id="mobileNav" class="hidden">
+        <li><a href="#projekty">Projekty</a></li>
+        <li><a href="#doswiadczenie">Doświadczenie</a></li>
+        <li><a href="#umiejetnosci">Umiejętności</a></li>
+        <li><a href="#o-mnie">O mnie</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
     </ul>
   </nav>
 
-  <main class="relative mx-auto max-w-5xl px-5 sm:px-8 pt-12 sm:pt-16">
+  <main>
+    <header id="start">
+      <div class="start__tekst">
+        <h1>Elektronika, Robotyka, Kod.</h1>
+        <p>Studiuję Automatykę i Robotykę na Politechnice Poznańskiej. O moich projektach możesz tu nie tylko przeczytać, ale też je uruchomić.</p>
+        <div class="akcje">
+          <a class="btn" href="#projekty">Zobacz projekty</a>
+          <a class="btn btn--cichy" href="#kontakt">Napisz do mnie</a>
+        </div>
+      </div>
 
-    <!-- Nagłówek -->
-    <header class="mb-12">
-      <p class="font-mono text-xs sm:text-sm tracking-[0.3em] text-blue-300/80 uppercase mb-3">Portfolio inżynierskie</p>
-      <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight mb-4">Elektronika, Robotyka, Kod.</h1>
-      <p class="text-slate-400 max-w-2xl leading-relaxed">
-        Wybrane projekty z okresu studiów oraz zainteresowań własnych — od programowania po autonomiczne układy elektroniczne.
-      </p>
+      <section id="instrument" aria-labelledby="instrument-tytul">
+        <div class="instrument__lewo">
+          <h2 id="instrument-tytul">Zagraj na moim syntezatorze</h2>
+          <canvas id="oled" class="oled" width="128" height="64" role="img" aria-label="Ekran syntezatora z nazwą fali, nutą i oscyloskopem"></canvas>
+          <label class="suwak">Potencjometr: <output id="pot-opis">Strojenie 0 Hz</output>
+            <input type="range" id="potencjometr" min="0" max="100" value="50"></label>
+          <button type="button" class="btn" id="zagraj"><i class="fa-solid fa-play" aria-hidden="true"></i> Zagraj przykład</button>
+        </div>
+        <div class="klawiatura" role="group" aria-label="Klawiatura 4 na 4">
+            <button type="button" data-klawisz="1"><b>1</b> <small>C</small></button>
+            <button type="button" data-klawisz="2"><b>2</b> <small>C#</small></button>
+            <button type="button" data-klawisz="3"><b>3</b> <small>D</small></button>
+            <button type="button" data-klawisz="A"><b>A</b> <small>D#</small></button>
+            <button type="button" data-klawisz="4"><b>4</b> <small>E</small></button>
+            <button type="button" data-klawisz="5"><b>5</b> <small>F</small></button>
+            <button type="button" data-klawisz="6"><b>6</b> <small>F#</small></button>
+            <button type="button" data-klawisz="B"><b>B</b> <small>G</small></button>
+            <button type="button" data-klawisz="7"><b>7</b> <small>G#</small></button>
+            <button type="button" data-klawisz="8"><b>8</b> <small>A</small></button>
+            <button type="button" data-klawisz="9"><b>9</b> <small>A#</small></button>
+            <button type="button" data-klawisz="C"><b>C</b> <small>H</small></button>
+            <button type="button" data-klawisz="*" title="Zmień kształt fali" class="funkcja"><b>*</b> <small>fala</small></button>
+            <button type="button" data-klawisz="0" title="Przełącz funkcję potencjometru" class="funkcja"><b>0</b> <small>pokrętło</small></button>
+            <button type="button" data-klawisz="#" title="Oktawa w dół" class="funkcja"><b>#</b> <small>okt. −</small></button>
+            <button type="button" data-klawisz="D" title="Oktawa w górę" class="funkcja"><b>D</b> <small>okt. +</small></button>
+        </div>
+        <p id="instrument-info">Ten sam układ klawiszy i kod dźwięku co w urządzeniu na RP2040, przeniesione do przeglądarki.</p>
+      </section>
     </header>
 
-    <!-- O mnie -->
-    <section id="o-mnie" class="scroll-mt-24 glass rounded-2xl shadow-xl p-7 sm:p-10 mb-16">
-      <h2 class="font-display text-xl sm:text-2xl font-semibold mb-4 flex items-center gap-3">
-        <i class="fa-solid fa-user-gear text-blue-300"></i> O mnie
-      </h2>
-      <p class="text-slate-300 leading-relaxed max-w-3xl">
-        Jestem studentem 3. roku Automatyki i Robotyki na Politechnice Poznańskiej. Na moim kierunku najbardziej interesują mnie zagadnienia związane
-        z programowaniem, przetwarzaniem sygnałów, techniką cyfrową oraz robotyką. W wolnym czasie lubię uprawiać sport, w szczególności koszykówkę,
-        natomiast swoje zainteresowania techniczne rozwijam w kole naukowym RAI na Politechnice Poznańskiej.
-        W ramach koła realizuję projekt z zakresu robotyki mobilnej, polegający na budowie autonomicznego robota mobilnego wykrywającego ogień
-        i samoczynnie gaszącego go przy użyciu strumienia wody.
-      </p>
-    </section>
+    <section id="projekty" class="sekcja" aria-labelledby="projekty-tytul">
+      <h2 id="projekty-tytul">Projekty, które możesz wypróbować</h2>
 
-    <!-- PROJEKTY -->
-    <section id="projekty" class="scroll-mt-24 mb-16">
-      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-8 flex items-center gap-3">
-        <i class="fa-solid fa-diagram-project text-blue-300"></i> Wybrane projekty
-      </h2>
-
-      <!-- Wyróżniony projekt: Fintech Dashboard -->
-      <article class="glass rounded-2xl shadow-2xl overflow-hidden group border-2 border-blue-500/40 hover:border-blue-400 transition duration-300 relative mb-8 bg-blue-900/10">
-        <div class="absolute top-0 right-0 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs sm:text-sm font-bold px-5 py-2 rounded-bl-xl z-20 shadow-lg flex items-center gap-2">
-          <i class="fa-solid fa-star text-yellow-300"></i> Wyróżniony projekt
+      <article class="projekt " aria-labelledby="fintech-dashboard">
+        <div class="projekt__opis">
+          <p class="wyrozniony">Wyróżniony projekt</p>
+          <h3 id="fintech-dashboard"><a href="projekty/fintech-dashboard/">Fintech Portfolio &amp; Strategy Dashboard</a></h3>
+          <p class="typ">Aplikacja webowa i analiza danych</p>
+          <p>Interaktywna aplikacja do porównywania stóp zwrotu indeksów, ETF-ów i obligacji na danych z Yahoo Finance. Sprowadza notowania do wspólnej bazy 100 i ma osobny tryb dla strategii GEM (Dual Momentum), w wersji z USA i europejskiej (UCITS). Przełącz skalę na wykresie, a zobaczysz, po co ta baza.</p>
+          <p class="tech">Python · Streamlit · Pandas · Plotly · yfinance</p>
+          <div class="akcje">
+            <a class="btn" href="https://stock-market-app-smichurski.streamlit.app" target="_blank" rel="noopener noreferrer">Otwórz aplikację</a>
+            <a class="btn btn--cichy" href="projekty/fintech-dashboard/">Szczegóły projektu</a>
+            <a class="ikona" href="https://github.com/LukaszSmichurski/Stock_Market_App" target="_blank" rel="noopener noreferrer" aria-label="Kod projektu Fintech Portfolio &amp; Strategy Dashboard na GitHubie"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          </div>
         </div>
-        <div class="p-6 sm:p-8 md:p-10">
-          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2 mt-6 md:mt-0 md:pr-48"><a href="projekty/fintech-dashboard/" class="hover:text-blue-300 transition-colors">Fintech Portfolio &amp; Strategy Dashboard</a></h3>
-          <p class="text-blue-400 font-mono text-sm mb-5"><i class="fa-solid fa-chart-line"></i> Aplikacja webowa &amp; analiza danych</p>
-          <p class="text-slate-300 leading-relaxed mb-6 max-w-3xl">
-            Interaktywna aplikacja do porównywania stóp zwrotu indeksów, ETF-ów i obligacji na danych z Yahoo Finance.
-            Normalizuje notowania do wspólnej bazy 100, pokazuje je na jednym wykresie i ma osobny tryb z instrumentami strategii GEM (Dual Momentum) — w wersji z USA i europejskiej (UCITS).
-          </p>
-          <div class="flex flex-wrap gap-2 mb-8">
-            <span class="px-3 py-1 bg-blue-500/20 border border-blue-500/30 rounded-full text-xs font-mono text-blue-100">Python</span>
-            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Streamlit</span>
-            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Pandas</span>
-            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Plotly</span>
-            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">yfinance</span>
+        <div class="projekt__demo">
+          <div class="demo-pasek">
+            <fieldset class="przelacznik"><legend class="sr">Skala wykresu</legend>
+              <label><input type="radio" name="skala" value="ceny"><span>Ceny</span></label>
+              <label><input type="radio" name="skala" value="baza" checked><span>Baza 100</span></label>
+            </fieldset>
+            <ul id="wykres-legenda" class="legenda" aria-label="Stopy zwrotu od wybranego początku"></ul>
           </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="https://stock-market-app-smichurski.streamlit.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors duration-300">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Otwórz aplikację
-            </a>
-            <a href="projekty/fintech-dashboard/" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm transition-colors duration-300">
-              Szczegóły projektu <i class="fa-solid fa-arrow-right text-xs"></i>
-            </a>
-            <a href="https://github.com/LukaszSmichurski/Stock_Market_App" target="_blank" rel="noopener noreferrer" aria-label="Kod na GitHubie" class="text-slate-400 hover:text-white transition-colors text-xl bg-white/5 w-11 h-11 rounded-full hover:bg-blue-500/20 flex items-center justify-center">
-              <i class="fa-brands fa-github"></i>
-            </a>
+          <div class="wykres-ramka">
+            <svg id="wykres" role="img" aria-label="Wykres trzech przykładowych aktywów w ciągu pięciu lat, sprowadzonych do wspólnej bazy 100"></svg>
+            <div id="wykres-dymek" hidden></div>
           </div>
+          <label class="suwak">Początek porównania: <output id="poczatek-opis">od początku</output>
+            <input type="range" id="poczatek" min="0" max="48" value="0"></label>
+          <p class="uwaga">Dane na tym wykresie są przykładowe. Prawdziwe notowania pobiera aplikacja.</p>
+        </div>
+      </article>
+      <article class="projekt " aria-labelledby="syntezator">
+        <div class="projekt__opis">
+          <h3 id="syntezator"><a href="projekty/syntezator/">Pico-DualCore-Synth</a></h3>
+          <p class="typ">Syntezator sprzętowy i DSP</p>
+          <p>Cyfrowy syntezator czasu rzeczywistego na mikrokontrolerze RP2040. Jeden rdzeń generuje dźwięk 16 bit / 44,1 kHz przez I2S, drugi obsługuje klawiaturę, potencjometr i oscyloskop na ekranie OLED. Dzięki temu dźwięk nie przerywa się nawet podczas rysowania interfejsu.</p>
+          <p class="tech">C++ · RP2040 · I2S · ADSR · OLED</p>
+          <div class="akcje">
+            <a class="btn" href="#instrument" data-do-instrumentu>Zagraj na nim</a>
+            <a class="btn btn--cichy" href="projekty/syntezator/">Szczegóły projektu</a>
+            <a class="ikona" href="https://github.com/LukaszSmichurski/Pico-DualCore-Synth" target="_blank" rel="noopener noreferrer" aria-label="Kod projektu Pico-DualCore-Synth na GitHubie"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="projekt__demo">
+          <figure class="zdjecie"><img src="images/projekty/syntezator-1.webp" width="1400" height="1050" loading="lazy" alt="Prototyp syntezatora na płytce stykowej: RP2040, przetwornik DAC, ekran OLED i potencjometr">
+            <figcaption>Oryginał na płytce stykowej. Kopia, na której możesz zagrać, jest na górze strony.</figcaption></figure>
+        </div>
+      </article>
+      <article class="projekt " aria-labelledby="rozpoznawanie-mowy">
+        <div class="projekt__opis">
+          <h3 id="rozpoznawanie-mowy"><a href="projekty/rozpoznawanie-mowy/">Rozpoznawanie mowy na Arduino</a></h3>
+          <p class="typ">Systemy wbudowane i przetwarzanie sygnałów</p>
+          <p>Układ rozpoznający 10 polskich słów w pełni lokalnie na Arduino Nano. Cyfrowe filtry pasmowe i analiza przejść przez zero tworzą „odcisk” słowa, porównywany z wytrenowanymi wzorcami zapisanymi w pamięci flash. Zwiększ zakłócenia i sprawdź, kiedy zacznie się mylić.</p>
+          <p class="tech">C++ · Arduino Nano · filtry cyfrowe · PROGMEM</p>
+          <div class="akcje">
+            <button type="button" class="btn" id="pokaz-film">Nagranie układu</button>
+            <a class="btn btn--cichy" href="projekty/rozpoznawanie-mowy/">Szczegóły projektu</a>
+            <a class="ikona" href="https://github.com/LukaszSmichurski/Autonomiczny-System-Rozpoznawania-Mowy-Arduino-" target="_blank" rel="noopener noreferrer" aria-label="Kod projektu Rozpoznawanie mowy na Arduino na GitHubie"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="projekt__demo">
+          <p class="demo-tytul" id="slowa-tytul">Wybierz słowo do „wypowiedzenia”</p>
+          <div id="slowa" role="group" aria-labelledby="slowa-tytul"></div>
+          <div class="mowa-gora">
+            <canvas id="mowa-oled" class="oled" width="128" height="64" aria-hidden="true"></canvas>
+            <div>
+              <p id="mowa-wynik" role="status"></p>
+              <label class="suwak">Zakłócenia: <output id="zaklocenia-opis">jak w treningu</output>
+                <input type="range" id="zaklocenia" min="0" max="20" step="0.5" value="1"></label>
+            </div>
+          </div>
+          <div class="mapy">
+            <div id="pasma" aria-hidden="true"></div>
+            <figure><canvas id="mapa-nagranie" role="img" aria-label="Cechy nagrania: 13 segmentów czasu na 5 cech"></canvas><figcaption>Nagranie, 13 × 50 ms</figcaption></figure>
+            <figure><canvas id="mapa-wzorzec" role="img" aria-label="Najbliższy wzorzec z pamięci układu"></canvas><figcaption>Najbliższy wzorzec</figcaption></figure>
+          </div>
+          <p class="demo-tytul">Odległość od wzorca (wygrywa najmniejsza)</p>
+          <ol id="ranking"></ol>
+          <p class="uwaga">Wzorce i sposób porównania pochodzą z układu. Nagranie jest symulowane: to wzorzec z losowymi odchyleniami.</p>
+        </div>
+      </article>
+      <article class="projekt " aria-labelledby="detekcja-kolorow">
+        <div class="projekt__opis">
+          <h3 id="detekcja-kolorow"><a href="projekty/detekcja-kolorow/">Color Detection &amp; Tracking</a></h3>
+          <p class="typ">Wizja komputerowa</p>
+          <p>Program w Pythonie wykrywający w czasie rzeczywistym obiekty w czterech kolorach na obrazie z kamery. Maski w przestrzeni HSV, filtracja morfologiczna i analiza konturów, a na wyjściu ramki z podpisami. Tu te same kroki liczy Twoja przeglądarka. Przyciemnij światło i zobacz, gdzie leży granica metody.</p>
+          <p class="tech">Python · OpenCV · NumPy</p>
+          <div class="akcje">
+            <a class="btn btn--cichy" href="projekty/detekcja-kolorow/">Szczegóły projektu</a>
+            <a class="ikona" href="https://github.com/LukaszSmichurski/Color_detection_openCV" target="_blank" rel="noopener noreferrer" aria-label="Kod projektu Color Detection &amp; Tracking na GitHubie"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="projekt__demo">
+          <div class="demo-pasek">
+            <fieldset class="przelacznik"><legend class="sr">Widok</legend>
+              <label><input type="radio" name="widok" value="obraz" checked><span>Obraz</span></label>
+              <label><input type="radio" name="widok" value="maska"><span>Maska</span></label>
+            </fieldset>
+            <button type="button" id="wlacz-kamere" class="btn btn--cichy btn--maly">Użyj swojej kamery</button>
+          </div>
+          <canvas id="kamera" width="480" height="300" role="img" aria-label="Scena z kolorowymi przedmiotami, na której program zaznacza ramkami czerwone, zielone, niebieskie i żółte"></canvas>
+          <label class="suwak">Światło
+            <input type="range" id="swiatlo" min="0.3" max="1.2" step="0.05" value="1"></label>
+          <p class="uwaga" id="kolory-info">Przesuwaj przedmioty po scenie. Pomarańczowy i fioletowy są tu celowo: program ma je zignorować.</p>
         </div>
       </article>
 
-      <article class="glass rounded-2xl shadow-xl overflow-hidden flex flex-col lg:flex-row group hover:border-blue-400/30 transition duration-300 relative mb-8">
-        <a href="projekty/syntezator/" class="lg:w-2/5 relative overflow-hidden bg-slate-800 min-h-[240px] lg:min-h-[300px] block border-b lg:border-b-0 lg:border-r border-white/10" tabindex="-1" aria-hidden="true">
-          <img src="images/projekty/syntezator-1.webp" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
-        </a>
-        <div class="p-6 sm:p-8 lg:w-3/5 flex flex-col">
-          <div class="flex justify-between items-start gap-4 mb-2">
-            <h3 class="font-display text-2xl font-bold text-white"><a href="projekty/syntezator/" class="hover:text-blue-300 transition-colors">Pico-DualCore-Synth</a></h3>
-            <a href="https://github.com/LukaszSmichurski/Pico-DualCore-Synth" target="_blank" rel="noopener noreferrer" aria-label="Kod Pico-DualCore-Synth na GitHubie" class="shrink-0 text-slate-400 hover:text-white transition-colors text-xl bg-white/5 w-10 h-10 rounded-full hover:bg-blue-500/20 flex items-center justify-center">
-              <i class="fa-brands fa-github"></i>
-            </a>
-          </div>
-          <p class="text-blue-400 font-mono text-sm mb-4"><i class="fa-solid fa-microchip"></i> Syntezator sprzętowy &amp; DSP</p>
-          <p class="text-slate-300 text-sm leading-relaxed mb-6">Cyfrowy syntezator czasu rzeczywistego na mikrokontrolerze RP2040. Jeden rdzeń generuje dźwięk 16 bit / 44,1 kHz przez I2S, drugi obsługuje klawiaturę, potencjometr i oscyloskop na ekranie OLED — dźwięk nie przerywa się nawet podczas rysowania interfejsu.</p>
-          <div class="flex flex-wrap gap-2 mb-6"><span class="px-3 py-1 bg-blue-500/10 border-blue-500/20 text-blue-200 border rounded-full text-xs font-mono">C++</span><span class="px-3 py-1 bg-white/5 border-white/10 text-slate-300 border rounded-full text-xs font-mono">RP2040</span><span class="px-3 py-1 bg-white/5 border-white/10 text-slate-300 border rounded-full text-xs font-mono">I2S Audio</span><span class="px-3 py-1 bg-white/5 border-white/10 text-slate-300 border rounded-full text-xs font-mono">ADSR</span></div>
-          <a href="projekty/syntezator/" class="mt-auto inline-flex items-center gap-2 text-blue-300 hover:text-blue-200 font-medium text-sm group-hover:gap-3 transition-all duration-300">
-            Szczegóły projektu <i class="fa-solid fa-arrow-right text-xs"></i>
-          </a>
-        </div>
-      </article>
-      <article class="glass rounded-2xl shadow-xl overflow-hidden flex flex-col lg:flex-row-reverse group hover:border-blue-400/30 transition duration-300 relative mb-8">
-        <a href="projekty/rozpoznawanie-mowy/" class="lg:w-2/5 relative overflow-hidden bg-slate-800 min-h-[240px] lg:min-h-[300px] block border-b lg:border-b-0 lg:border-l border-white/10" tabindex="-1" aria-hidden="true">
-          <img src="images/projekty/mowa-uklad.webp" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
-        </a>
-        <div class="p-6 sm:p-8 lg:w-3/5 flex flex-col">
-          <div class="flex justify-between items-start gap-4 mb-2">
-            <h3 class="font-display text-2xl font-bold text-white"><a href="projekty/rozpoznawanie-mowy/" class="hover:text-blue-300 transition-colors">Rozpoznawanie mowy na Arduino</a></h3>
-            <a href="https://github.com/LukaszSmichurski/Autonomiczny-System-Rozpoznawania-Mowy-Arduino-" target="_blank" rel="noopener noreferrer" aria-label="Kod Rozpoznawanie mowy na Arduino na GitHubie" class="shrink-0 text-slate-400 hover:text-white transition-colors text-xl bg-white/5 w-10 h-10 rounded-full hover:bg-blue-500/20 flex items-center justify-center">
-              <i class="fa-brands fa-github"></i>
-            </a>
-          </div>
-          <p class="text-blue-400 font-mono text-sm mb-4"><i class="fa-solid fa-microphone-lines"></i> Systemy wbudowane &amp; przetwarzanie sygnałów</p>
-          <p class="text-slate-300 text-sm leading-relaxed mb-6">Układ rozpoznający 10 polskich słów w pełni lokalnie na Arduino Nano. Cyfrowe filtry pasmowe i analiza przejść przez zero tworzą „odcisk” słowa, porównywany z wytrenowanymi wzorcami zapisanymi w pamięci flash. Na podstronie nagranie działania.</p>
-          <div class="flex flex-wrap gap-2 mb-6"><span class="px-3 py-1 bg-blue-500/10 border-blue-500/20 text-blue-200 border rounded-full text-xs font-mono">C++</span><span class="px-3 py-1 bg-white/5 border-white/10 text-slate-300 border rounded-full text-xs font-mono">Arduino Nano</span><span class="px-3 py-1 bg-white/5 border-white/10 text-slate-300 border rounded-full text-xs font-mono">Filtry cyfrowe</span><span class="px-3 py-1 bg-white/5 border-white/10 text-slate-300 border rounded-full text-xs font-mono">PROGMEM</span></div>
-          <a href="projekty/rozpoznawanie-mowy/" class="mt-auto inline-flex items-center gap-2 text-blue-300 hover:text-blue-200 font-medium text-sm group-hover:gap-3 transition-all duration-300">
-            Szczegóły projektu <i class="fa-solid fa-arrow-right text-xs"></i>
-          </a>
-        </div>
-      </article>
-      <article class="glass rounded-2xl shadow-xl overflow-hidden flex flex-col lg:flex-row group hover:border-blue-400/30 transition duration-300 relative mb-8">
-        <a href="projekty/detekcja-kolorow/" class="lg:w-2/5 relative overflow-hidden bg-slate-800 min-h-[240px] lg:min-h-[300px] block border-b lg:border-b-0 lg:border-r border-white/10" tabindex="-1" aria-hidden="true">
-          <img src="images/projekty/kolory-1.webp" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
-        </a>
-        <div class="p-6 sm:p-8 lg:w-3/5 flex flex-col">
-          <div class="flex justify-between items-start gap-4 mb-2">
-            <h3 class="font-display text-2xl font-bold text-white"><a href="projekty/detekcja-kolorow/" class="hover:text-blue-300 transition-colors">Color Detection &amp; Tracking</a></h3>
-            <a href="https://github.com/LukaszSmichurski/Color_detection_openCV" target="_blank" rel="noopener noreferrer" aria-label="Kod Color Detection &amp; Tracking na GitHubie" class="shrink-0 text-slate-400 hover:text-white transition-colors text-xl bg-white/5 w-10 h-10 rounded-full hover:bg-blue-500/20 flex items-center justify-center">
-              <i class="fa-brands fa-github"></i>
-            </a>
-          </div>
-          <p class="text-blue-400 font-mono text-sm mb-4"><i class="fa-solid fa-eye"></i> Wizja komputerowa</p>
-          <p class="text-slate-300 text-sm leading-relaxed mb-6">Program w Pythonie wykrywający w czasie rzeczywistym obiekty w czterech kolorach na obrazie z kamery. Maski w przestrzeni HSV, filtracja morfologiczna i analiza konturów, a na wyjściu ramki z podpisami.</p>
-          <div class="flex flex-wrap gap-2 mb-6"><span class="px-3 py-1 bg-blue-500/10 border-blue-500/20 text-blue-200 border rounded-full text-xs font-mono">Python</span><span class="px-3 py-1 bg-white/5 border-white/10 text-slate-300 border rounded-full text-xs font-mono">OpenCV</span><span class="px-3 py-1 bg-white/5 border-white/10 text-slate-300 border rounded-full text-xs font-mono">NumPy</span></div>
-          <a href="projekty/detekcja-kolorow/" class="mt-auto inline-flex items-center gap-2 text-blue-300 hover:text-blue-200 font-medium text-sm group-hover:gap-3 transition-all duration-300">
-            Szczegóły projektu <i class="fa-solid fa-arrow-right text-xs"></i>
-          </a>
-        </div>
-      </article>
-
-      <!-- Inne projekty -->
-      <h3 class="font-display text-lg font-semibold mt-12 mb-4 text-slate-200">Inne projekty na GitHubie</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <a href="https://github.com/LukaszSmichurski/local-code-rag" target="_blank" rel="noopener noreferrer" class="group glass rounded-2xl p-6 hover:border-blue-400/30">
-          <div class="flex items-center justify-between mb-3">
-            <h4 class="font-display font-semibold text-white group-hover:text-blue-300 transition-colors">Local Codebase RAG</h4>
-            <i class="fa-brands fa-github text-slate-400 group-hover:text-white"></i>
-          </div>
-          <p class="text-slate-400 text-sm leading-relaxed mb-4">Lokalny asystent do przeszukiwania repozytoriów kodu (RAG), działający w 100% offline. Odpowiada ze wskazaniem pliku i numerów linii.</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-0.5 bg-white/5 border border-white/10 rounded-full text-[11px] font-mono text-slate-300">Python</span>
-            <span class="px-2.5 py-0.5 bg-white/5 border border-white/10 rounded-full text-[11px] font-mono text-slate-300">Ollama</span>
-            <span class="px-2.5 py-0.5 bg-white/5 border border-white/10 rounded-full text-[11px] font-mono text-slate-300">ChromaDB</span>
-          </div>
-        </a>
-        <a href="https://github.com/LukaszSmichurski/System-Rozpoznawania-Kolor-w-Arduino-" target="_blank" rel="noopener noreferrer" class="group glass rounded-2xl p-6 hover:border-blue-400/30">
-          <div class="flex items-center justify-between mb-3">
-            <h4 class="font-display font-semibold text-white group-hover:text-blue-300 transition-colors">Rozpoznawanie kolorów (Arduino)</h4>
-            <i class="fa-brands fa-github text-slate-400 group-hover:text-white"></i>
-          </div>
-          <p class="text-slate-400 text-sm leading-relaxed mb-4">Identyfikacja koloru obiektu za pomocą fotorezystora i diody RGB, z wynikiem prezentowanym na wyświetlaczu OLED w czasie rzeczywistym.</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-0.5 bg-white/5 border border-white/10 rounded-full text-[11px] font-mono text-slate-300">C++</span>
-            <span class="px-2.5 py-0.5 bg-white/5 border border-white/10 rounded-full text-[11px] font-mono text-slate-300">Arduino</span>
-            <span class="px-2.5 py-0.5 bg-white/5 border border-white/10 rounded-full text-[11px] font-mono text-slate-300">OLED</span>
-          </div>
-        </a>
+      <h3 class="inne-tytul">Inne projekty na GitHubie</h3>
+      <div class="inne">
+        <a href="https://github.com/LukaszSmichurski/local-code-rag" target="_blank" rel="noopener noreferrer"><h4>Local Codebase RAG</h4><p>Lokalny asystent do przeszukiwania repozytoriów kodu (RAG), działający w 100% offline. Odpowiada ze wskazaniem pliku i numerów linii.</p><p class="tech">Python · Ollama · ChromaDB</p></a>
+        <a href="https://github.com/LukaszSmichurski/System-Rozpoznawania-Kolor-w-Arduino-" target="_blank" rel="noopener noreferrer"><h4>Rozpoznawanie kolorów (Arduino)</h4><p>Identyfikacja koloru obiektu za pomocą fotorezystora i diody RGB, z wynikiem prezentowanym na wyświetlaczu OLED w czasie rzeczywistym.</p><p class="tech">C++ · Arduino · OLED</p></a>
       </div>
     </section>
 
-    <!-- Doświadczenie i edukacja -->
-    <section id="doswiadczenie" class="scroll-mt-24 mb-16">
-      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-8 flex items-center gap-3">
-        <i class="fa-solid fa-route text-blue-300"></i> Doświadczenie i edukacja
-      </h2>
-      <ol class="relative border-l border-blue-400/25 ml-3 space-y-6">
-        <li class="pl-8 relative">
-          <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-blue-400 border-4 border-slate-900"></span>
-          <div class="glass rounded-2xl p-6">
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-blue-300/80 mb-1">Obecnie · w trakcie</p>
-            <h3 class="font-display text-lg font-semibold text-white">Koło naukowe RAI — Politechnika Poznańska</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mt-2">Projekt z robotyki mobilnej: budowa autonomicznego robota wykrywającego ogień i samoczynnie gaszącego go strumieniem wody.</p>
-          </div>
-        </li>
-        <li class="pl-8 relative">
-          <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-blue-400 border-4 border-slate-900"></span>
-          <div class="glass rounded-2xl p-6">
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-blue-300/80 mb-1">Obecnie · 3. rok</p>
-            <h3 class="font-display text-lg font-semibold text-white">Automatyka i Robotyka — Politechnika Poznańska</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mt-2">Studia inżynierskie. Najbardziej interesują mnie programowanie, przetwarzanie sygnałów, technika cyfrowa i robotyka.</p>
-          </div>
-        </li>
-        <li class="pl-8 relative">
-          <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-emerald-400 border-4 border-slate-900"></span>
-          <div class="glass rounded-2xl p-6">
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-300/80 mb-1">Od ponad 5 lat</p>
-            <h3 class="font-display text-lg font-semibold text-white">Korepetytor matematyki i fizyki</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mt-2">Zajęcia indywidualne od szkoły podstawowej po maturę, także na poziomie rozszerzonym. <a href="korepetycje.html" class="text-emerald-300 hover:text-emerald-200">Oferta korepetycji →</a></p>
-          </div>
-        </li>
-        <li class="pl-8 relative">
-          <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-slate-400 border-4 border-slate-900"></span>
-          <div class="glass rounded-2xl p-6">
-            <p class="font-mono text-xs uppercase tracking-[0.2em] text-slate-400 mb-1">Absolwent</p>
-            <h3 class="font-display text-lg font-semibold text-white">III Liceum Ogólnokształcące w Poznaniu</h3>
-          </div>
-        </li>
+    <section id="doswiadczenie" class="sekcja panel" aria-labelledby="dosw-tytul">
+      <h2 id="dosw-tytul">Doświadczenie i edukacja</h2>
+      <ol class="os-czasu">
+          <li><p class="kiedy">Obecnie</p><div><h3>Koło naukowe RAI, Politechnika Poznańska</h3><p>Projekt z robotyki mobilnej: budowa autonomicznego robota wykrywającego ogień i samoczynnie gaszącego go strumieniem wody.</p></div></li>
+          <li><p class="kiedy">Obecnie, 3. rok</p><div><h3>Automatyka i Robotyka, Politechnika Poznańska</h3><p>Studia inżynierskie. Najbardziej interesują mnie programowanie, przetwarzanie sygnałów, technika cyfrowa i robotyka.</p></div></li>
+          <li><p class="kiedy">Od ponad 5 lat</p><div><h3>Korepetytor matematyki i fizyki</h3><p>Zajęcia indywidualne od szkoły podstawowej po maturę, także na poziomie rozszerzonym. <a href="korepetycje.html">Oferta korepetycji</a></p></div></li>
+          <li><p class="kiedy">Absolwent</p><div><h3>III Liceum Ogólnokształcące w Poznaniu</h3></div></li>
       </ol>
     </section>
 
-    <!-- Umiejętności -->
-    <section id="umiejetnosci" class="scroll-mt-24 mb-16">
-      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-8 flex items-center gap-3">
-        <i class="fa-solid fa-screwdriver-wrench text-blue-300"></i> Umiejętności
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div class="glass rounded-2xl p-6">
-          <h3 class="font-display font-semibold text-white mb-4 flex items-center gap-2.5"><i class="fa-solid fa-microchip text-blue-300"></i> Systemy wbudowane</h3>
-          <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">C / C++</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Arduino</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">RP2040 (dwa rdzenie)</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">I2S</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">I2C</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">OLED</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">PROGMEM</span></div>
-        </div>
-        <div class="glass rounded-2xl p-6">
-          <h3 class="font-display font-semibold text-white mb-4 flex items-center gap-2.5"><i class="fa-solid fa-code text-blue-300"></i> Programowanie i dane</h3>
-          <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Python</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">NumPy</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Pandas</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">OpenCV</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Streamlit</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Plotly</span></div>
-        </div>
-        <div class="glass rounded-2xl p-6">
-          <h3 class="font-display font-semibold text-white mb-4 flex items-center gap-2.5"><i class="fa-solid fa-robot text-blue-300"></i> Automatyka i robotyka</h3>
-          <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">PLC</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">ROS</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Przetwarzanie sygnałów</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Filtry cyfrowe</span></div>
-        </div>
-        <div class="glass rounded-2xl p-6">
-          <h3 class="font-display font-semibold text-white mb-4 flex items-center gap-2.5"><i class="fa-solid fa-toolbox text-blue-300"></i> Narzędzia</h3>
-          <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Git / GitHub</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Arduino IDE</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">Ollama</span><span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-slate-300">ChromaDB</span></div>
-        </div>
-      </div>
+    <section id="umiejetnosci" class="sekcja panel" aria-labelledby="um-tytul">
+      <h2 id="um-tytul">Umiejętności</h2>
+      <dl class="umiejetnosci">
+          <div><dt>Systemy wbudowane</dt><dd>C / C++, Arduino, RP2040 (dwa rdzenie), I2S, I2C, OLED, PROGMEM</dd></div>
+          <div><dt>Programowanie i dane</dt><dd>Python, NumPy, Pandas, OpenCV, Streamlit, Plotly</dd></div>
+          <div><dt>Automatyka i robotyka</dt><dd>PLC, ROS, przetwarzanie sygnałów, filtry cyfrowe</dd></div>
+          <div><dt>Narzędzia</dt><dd>Git / GitHub, Arduino IDE, Ollama, ChromaDB</dd></div>
+      </dl>
     </section>
 
-    <!-- Kontakt -->
-    <section id="kontakt" class="scroll-mt-24 glass rounded-2xl shadow-xl p-8 sm:p-10 mb-4 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <section id="o-mnie" class="sekcja panel o-mnie" aria-labelledby="o-mnie-tytul">
+      <img src="images/lukasz-smichurski.webp" width="600" height="1067" loading="lazy" alt="Łukasz Śmichurski">
       <div>
-        <h2 class="font-display text-2xl font-semibold mb-2">Porozmawiajmy</h2>
-        <p class="text-slate-400 text-sm sm:text-base max-w-md">Masz pytanie o któryś z projektów albo propozycję współpracy? Napisz do mnie.</p>
-      </div>
-      <div class="flex flex-wrap gap-3 shrink-0">
-        <a href="mailto:smichluk@gmail.com" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-colors duration-300">
-          <i class="fa-solid fa-envelope"></i> smichluk@gmail.com
-        </a>
-        <a href="https://www.linkedin.com/in/%C5%82ukasz-%C5%9Bmichurski-4b88043a8/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm transition-colors duration-300">
-          <i class="fa-brands fa-linkedin"></i> LinkedIn
-        </a>
-        <a href="https://github.com/LukaszSmichurski" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm transition-colors duration-300">
-          <i class="fa-brands fa-github"></i> GitHub
-        </a>
+        <h2 id="o-mnie-tytul">O mnie</h2>
+        <p>Jestem studentem 3. roku Automatyki i Robotyki na Politechnice Poznańskiej. Na moim kierunku najbardziej interesują mnie zagadnienia związane z programowaniem, przetwarzaniem sygnałów, techniką cyfrową oraz robotyką.</p>
+        <p>Swoje zainteresowania techniczne rozwijam w kole naukowym RAI, gdzie budujemy autonomicznego robota mobilnego, który wykrywa ogień i sam go gasi. W wolnym czasie lubię uprawiać sport, w szczególności koszykówkę.</p>
       </div>
     </section>
 
+    <section id="kontakt" class="sekcja" aria-labelledby="kontakt-tytul">
+      <h2 id="kontakt-tytul">Porozmawiajmy</h2>
+      <p>Masz pytanie o któryś z projektów albo propozycję współpracy? Napisz do mnie.</p>
+      <div class="akcje">
+        <a class="btn" href="mailto:smichluk@gmail.com">smichluk@gmail.com</a>
+        <a class="btn btn--cichy" href="https://www.linkedin.com/in/%C5%82ukasz-%C5%9Bmichurski-4b88043a8/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a class="btn btn--cichy" href="https://github.com/LukaszSmichurski" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer mt-16 sm:mt-24">
+  <dialog id="film" aria-label="Nagranie działania układu">
+    <form method="dialog"><button class="btn btn--cichy btn--maly">Zamknij</button></form>
+    <video controls playsinline preload="none" poster="images/projekty/mowa-poster.webp" width="568" height="320"><source src="videos/rozpoznawanie-mowy.mp4" type="video/mp4"></video>
+  </dialog>
+
+  <footer class="site-footer">
     <div class="site-footer__inner">
       <div class="site-footer__ornament" aria-hidden="true"><span></span></div>
       <p class="site-footer__text font-mono">Łukasz Śmichurski · Zalasewo · Politechnika Poznańska</p>
@@ -325,6 +279,13 @@
     </div>
   </footer>
 
-  <script src="js/scripts.js"></script>
+  <script src="js/scripts.js" defer></script>
+  <script src="js/portfolio/wspolne.js" defer></script>
+  <script src="js/portfolio/wzorce.js" defer></script>
+  <script src="js/portfolio/synth.js" defer></script>
+  <script src="js/portfolio/morze.js" defer></script>
+  <script src="js/portfolio/wykres.js" defer></script>
+  <script src="js/portfolio/mowa.js" defer></script>
+  <script src="js/portfolio/kolory.js" defer></script>
 </body>
 </html>
